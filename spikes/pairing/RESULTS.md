@@ -52,6 +52,15 @@ Chrome 159 on the Android phone, guest on shared Wi-Fi, camera first. **Not conn
 - A simulator normally has no camera, so the second scan almost certainly never happened. **This run is incomplete, and is not evidence that the network blocks pairing.**
 - It does suggest that a host which only offers a `.local` name depends on the second scan to connect.
 
+### Android log, 15:04 on 2026-12-31 (run M1)
+
+Chrome 159 on the Android phone, guest on shared Wi-Fi. The host was meant to be Safari on the Mac; its log has not been received. **Not connected** after 75 s.
+
+- The offer was scanned in 1.2 s. The answer was 184 characters (QR version 10) with five usable addresses.
+- The host gave a real `192.168.0.x` address, not a `.local` name.
+- The phone began checking that address straight away, got no usable reply, and reported `failed` 15 s later.
+- This does not show whether the host scanned the answer.
+
 ## B: offline
 
 | Question | iPhone | Android |
@@ -90,6 +99,8 @@ Two tabs of one browser on one Mac, in a Chromium browser pane and in Chrome. Th
 - The live GitHub Pages copy matched these files. In Chrome it loaded with the network off, and two tabs paired on it with the network on.
 - With the camera allowed, Chrome gave a real `192.168.0.x` address instead of a `.local` name, and the code shrank to 99 characters.
 - Chrome's simulated offline mode also blocks WebRTC, so it cannot test offline pairing. The stopped-server check above did.
+- **A late second scan still works.** With a simulated host that did not reply, a Chrome guest reported `failed` after 15 s, as the Android phone did. It connected within about 0.1 s of the host accepting the answer, at 25 s and at 35 s.
+- **Reading size matters.** In simulated 1280-pixel camera pictures, a 184-character code read reliably only from about 400 pixels wide when the page shrank the picture to 800, and from about 200 at full size. The page shrank it until version `pairing-5`.
 - Not checked: Safari, a real camera, or two devices.
 
 ## Interim recommendation, 2026-12-31
@@ -110,7 +121,7 @@ These use Safari on the Mac in place of the iPhone. They are partial evidence an
 
 | Run | Test | Result |
 | --- | --- | --- |
-| M1 | Shared Wi-Fi, Mac hosts | |
+| M1 | Shared Wi-Fi, Mac hosts | Not connected at 15:04; needs the Mac's log and a repeat |
 | M2 | Shared Wi-Fi, Android hosts | |
 | M3 | Android hotspot, Mac hosts | |
 | M4 | Android hotspot, Android hosts | |

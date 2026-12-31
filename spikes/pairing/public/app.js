@@ -117,7 +117,7 @@ function scan(onCode) {
   const tick = async () => {
     if (!scanning) return;
     if (video.readyState >= 2 && video.videoWidth) {
-      const shrink = Math.min(1, 800 / Math.max(video.videoWidth, video.videoHeight));
+      const shrink = Math.min(1, 1280 / Math.max(video.videoWidth, video.videoHeight));
       canvas.width = Math.round(video.videoWidth * shrink);
       canvas.height = Math.round(video.videoHeight * shrink);
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
@@ -151,7 +151,11 @@ function newSession(role) {
     if (session !== mine) return;
     run.state = `${pc.connectionState} / ${pc.iceConnectionState} / ${channel.readyState}`;
     log(`${what}: ${run.state}`);
-    if (pc.connectionState === 'failed' && !run.times.connected) status('No connection yet. If both scans are done, wait 15 s, then start over.', 'bad');
+    if (pc.connectionState === 'failed' && !run.times.connected) {
+      // A guest gives up after about 15 s, but still connects when the host's late scan goes through.
+      if (role === 'guest') status('2. Keep showing this code to the host. It can still connect.');
+      else status('Both codes swapped, but the phones cannot reach each other. Copy the results, then start over.', 'bad');
+    }
     render();
   };
   pc.onconnectionstatechange = changed('connection');
