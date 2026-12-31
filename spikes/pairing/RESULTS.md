@@ -92,6 +92,35 @@ Two tabs of one browser on one Mac, in a Chromium browser pane and in Chrome. Th
 - Chrome's simulated offline mode also blocks WebRTC, so it cannot test offline pairing. The stopped-server check above did.
 - Not checked: Safari, a real camera, or two devices.
 
-## Recommendation
+## Interim recommendation, 2026-12-31
 
-Waiting for the phone results.
+No real iPhone is available, and no pairing between two real devices has finished. Leave every ADR status as it is.
+
+| ADR | Recommendation | Why |
+| --- | --- | --- |
+| 0002, WebRTC web app | Stay Proposed | It asks for an iPhone and an Android phone on Wi-Fi and both hotspots. None of that is measured |
+| 0003, QR pairing | Stay Proposed | Android reads and shows codes quickly, but no two-scan pairing has been timed |
+| 0007, 60 s pause | Stay Accepted, 60 s unconfirmed | Re-pairing time and screen lock are not measured |
+
+Nothing so far counts against the design. The failed runs had a host that could not do the second scan.
+
+### Still possible without an iPhone
+
+These use Safari on the Mac in place of the iPhone. They are partial evidence and do not fill in tables A to D for the iPhone.
+
+| Run | Test | Result |
+| --- | --- | --- |
+| M1 | Shared Wi-Fi, Mac hosts | |
+| M2 | Shared Wi-Fi, Android hosts | |
+| M3 | Android hotspot, Mac hosts | |
+| M4 | Android hotspot, Android hosts | |
+| M5 | Three timed re-pairings (test C) | |
+| D4 to D6 | Android lock and app switch, paired with the Mac | |
+| B | Android loads the page in airplane mode | |
+
+### Only a real iPhone can show
+
+- Whether its hotspot lets the two phones reach each other.
+- Whether Safari gives a real address once the camera is allowed.
+- Whether a connection survives an iPhone screen lock or app switch.
+- Whether the page loads offline on it.
