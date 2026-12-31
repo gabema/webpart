@@ -1,6 +1,6 @@
 // Cache-first, so the page opens with no network after one online visit.
 // Bump VERSION whenever any file changes.
-const VERSION = 'pairing-3';
+const VERSION = 'pairing-4';
 const FILES = ['./', 'index.html', 'app.js', 'codec.js', 'vendor/jsQR.js', 'vendor/qrcode.js'];
 
 self.addEventListener('install', (event) => {

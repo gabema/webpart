@@ -319,6 +319,7 @@ async function begin(role) {
       const ok = await showCode('offer', s);
       if (session !== s) return;
       if (ok) status('1. Let the guest scan this. Then point this phone at their code.');
+      if (ok && s.run.cameraFirst && !stream) status("No camera here, so this device cannot scan the guest's code. Pairing will not finish unless you allow the camera or paste their code below.", 'bad');
       if (stream) scan((text) => accept(text, 'answer'));
       else $('openCamera').hidden = false;
     } else {
