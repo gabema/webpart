@@ -1,6 +1,6 @@
 # Pairing results
 
-**Only run A1 has been done so far.** Gabe reported that it connected; its measurements are still to come. Only numbers measured on real phones go in the phone tables. Steps are in [README.md](README.md).
+**Runs A1 and A3 to A6 connected, as reported by Gabe.** Their measurements are still to come, and A2 has not been reported. Only numbers measured on real phones go in the phone tables. Steps are in [README.md](README.md).
 
 ## Phones
 
@@ -17,10 +17,10 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | A1 | Shared Wi-Fi | iPhone | Yes | | | | | | |
 | A2 | Shared Wi-Fi | Android | | | | | | | |
-| A3 | iPhone hotspot | iPhone | | | | | | | |
-| A4 | iPhone hotspot | Android | | | | | | | |
-| A5 | Android hotspot | iPhone | | | | | | | |
-| A6 | Android hotspot | Android | | | | | | | |
+| A3 | iPhone hotspot | iPhone | Yes | | | | | | |
+| A4 | iPhone hotspot | Android | Yes | | | | | | |
+| A5 | Android hotspot | iPhone | Yes | | | | | | |
+| A6 | Android hotspot | Android | Yes | | | | | | |
 | A3, camera later | iPhone hotspot | iPhone | | | | | | | |
 | A5, camera later | Android hotspot | iPhone | | | | | | | |
 
