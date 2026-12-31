@@ -23,7 +23,7 @@ Writing exact rules exposed gaps in the design doc. This change settles them as 
 
 Out of scope: screens, touch input, aim assist, networking, detecting dropouts, the pause itself, sound, and computer opponents.
 
-**ADRs:** depends on [0004](../../../docs/adr/0004-host-phone-is-authoritative.md), [0005](../../../docs/adr/0005-pure-rules-engine.md), [0006](../../../docs/adr/0006-events-snapshots-and-host-clock.md), [0007](../../../docs/adr/0007-pause-on-dropout.md) and [0008](../../../docs/adr/0008-rubble-and-cannons.md), all accepted. It needs one new ADR, 0009, for fixing which cannons can fire when Battle starts. It does not depend on the proposed ADRs 0002 and 0003.
+**ADRs:** depends on [0004](../../../../docs/adr/0004-host-phone-is-authoritative.md), [0005](../../../../docs/adr/0005-pure-rules-engine.md), [0006](../../../../docs/adr/0006-events-snapshots-and-host-clock.md), [0007](../../../../docs/adr/0007-pause-on-dropout.md) and [0008](../../../../docs/adr/0008-rubble-and-cannons.md), all accepted. It needs one new ADR, 0009, for fixing which cannons can fire when Battle starts. It does not depend on the proposed ADRs 0002 and 0003.
 
 ## Capabilities
 

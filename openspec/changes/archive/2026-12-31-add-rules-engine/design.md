@@ -2,7 +2,7 @@
 
 ## Context
 
-See proposal.md for motivation and the specs for the rules. The repository has no code yet, so this change also sets up the TypeScript project. The engine must follow [ADR 0005](../../../docs/adr/0005-pure-rules-engine.md): no browser APIs, network, system clock or unseeded randomness.
+See proposal.md for motivation and the specs for the rules. The repository has no code yet, so this change also sets up the TypeScript project. The engine must follow [ADR 0005](../../../../docs/adr/0005-pure-rules-engine.md): no browser APIs, network, system clock or unseeded randomness.
 
 ## Goals / Non-Goals
 
@@ -34,7 +34,7 @@ A requested elimination is a separate `eliminate(state, playerIds, time)`, so a 
 
 Times are whole milliseconds of match time. `advance` jumps from one due item (landing or phase close) to the next instead of ticking, so the size of time steps cannot affect the result. A time earlier than the state's current time is a programming error and throws.
 
-The engine has no concept of a pause. The host simply stops advancing match time ([ADR 0007](../../../docs/adr/0007-pause-on-dropout.md)).
+The engine has no concept of a pause. The host simply stops advancing match time ([ADR 0007](../../../../docs/adr/0007-pause-on-dropout.md)).
 
 *Alternative:* a fixed tick. It is simple, but rounds landings to the tick and makes results depend on its size.
 
