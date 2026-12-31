@@ -43,13 +43,14 @@ Edge 159 on the Android phone, all on shared Wi-Fi with the camera first.
 
 ### Android log, 14:53 on 2026-12-31
 
-Chrome 159 on the Android phone, guest on shared Wi-Fi, camera first. **Not connected** after 135 s. The host device was not stated and its log has not been received, so this is not counted as A1.
+Chrome 159 on the Android phone, guest on shared Wi-Fi, camera first. **Not connected** after 135 s. The host was an iPhone simulator, so this is not counted as A1. Its log has not been received.
 
 - The camera opened after 4.9 s, and the offer was scanned 0.3 s later.
 - The answer was 124 characters (QR version 8) with two usable addresses: `192.168.0.x` and one global IPv6.
 - The host gave one `.local` name and no real address.
 - ICE stayed at `new` for the whole wait, so the phone never began checking a route. That suggests it could not resolve the `.local` name, and that nothing from the host reached it.
-- The log says "waiting for the host to scan", but the guest cannot know that. Only the host's log shows whether the second scan happened.
+- A simulator normally has no camera, so the second scan almost certainly never happened. **This run is incomplete, and is not evidence that the network blocks pairing.**
+- It does suggest that a host which only offers a `.local` name depends on the second scan to connect.
 
 ## B: offline
 
