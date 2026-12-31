@@ -1,6 +1,6 @@
 # Pairing results
 
-**No phone has been tested yet.** Only numbers measured on real phones go in the phone tables. Steps are in [README.md](README.md).
+**Only run A1 has been done so far.** Gabe reported that it connected; its measurements are still to come. Only numbers measured on real phones go in the phone tables. Steps are in [README.md](README.md).
 
 ## Phones
 
@@ -15,7 +15,7 @@
 
 | Run | Network | Host | Connected? | Tries | Host candidates | Guest candidates | Largest QR (characters) | First QR to connected | Median round trip |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A1 | Shared Wi-Fi | iPhone | | | | | | | |
+| A1 | Shared Wi-Fi | iPhone | Yes | | | | | | |
 | A2 | Shared Wi-Fi | Android | | | | | | | |
 | A3 | iPhone hotspot | iPhone | | | | | | | |
 | A4 | iPhone hotspot | Android | | | | | | | |
