@@ -1,6 +1,6 @@
 # Pairing results
 
-**Runs A1 and A3 to A6 connected, as reported by Gabe.** Their measurements are still to come, and A2 has not been reported. Only numbers measured on real phones go in the phone tables. Steps are in [README.md](README.md).
+**No saved log shows a connection yet.** Gabe reported that A1 and A3 to A6 connected. The one log received so far, from Edge on the Android phone, has no hotspot runs and no connected runs. The connected runs may be saved in another browser. Until a log confirms them, the table says "Reported". Only numbers measured on real phones go in the phone tables. Steps are in [README.md](README.md).
 
 ## Phones
 
@@ -15,14 +15,30 @@
 
 | Run | Network | Host | Connected? | Tries | Host candidates | Guest candidates | Largest QR (characters) | First QR to connected | Median round trip |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A1 | Shared Wi-Fi | iPhone | Yes | | | | | | |
+| A1 | Shared Wi-Fi | iPhone | Reported | | | | | | |
 | A2 | Shared Wi-Fi | Android | | | | | | | |
-| A3 | iPhone hotspot | iPhone | Yes | | | | | | |
-| A4 | iPhone hotspot | Android | Yes | | | | | | |
-| A5 | Android hotspot | iPhone | Yes | | | | | | |
-| A6 | Android hotspot | Android | Yes | | | | | | |
+| A3 | iPhone hotspot | iPhone | Reported | | | | | | |
+| A4 | iPhone hotspot | Android | Reported | | | | | | |
+| A5 | Android hotspot | iPhone | Reported | | | | | | |
+| A6 | Android hotspot | Android | Reported | | | | | | |
 | A3, camera later | iPhone hotspot | iPhone | | | | | | | |
 | A5, camera later | Android hotspot | iPhone | | | | | | | |
+
+### Android log received 2026-12-31
+
+Edge 159 on the Android phone, all on shared Wi-Fi with the camera first.
+
+| Time | Role | What the log shows |
+| --- | --- | --- |
+| 13:41:01 | Guest | Scanned a QR code that was not a pairing code. No offer scanned |
+| 13:41:46 | Guest | The same |
+| 13:42:13 | Guest | The same |
+| 14:43:19 | Host | Showed a 184-character offer in 1.1 s. No answer scanned; the page was hidden after 31 s |
+| 14:44:32 | Guest | Scanned the offer in 0.6 s and showed a 184-character answer at 0.9 s. No connection logged |
+
+- The Android phone gave five usable addresses: one `192.168.0.x`, one public IPv4 and three global IPv6. That makes a version 10 QR code.
+- In the last run, the other device gave one `.local` name and no real address.
+- The last log ends after the answer was shown. It cannot show whether the host scanned it.
 
 ## B: offline
 

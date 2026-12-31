@@ -18,7 +18,10 @@ function save() {
     const runs = loadRuns().filter((r) => r.id !== session.run.id);
     localStorage.setItem(STORE, JSON.stringify([...runs, session.run]));
   }
-  $('saved').textContent = `${loadRuns().length} on this device.`;
+  const runs = loadRuns();
+  const connected = runs.filter((r) => r.times.connected != null);
+  const networks = [...new Set(connected.map((r) => r.network))].join(', ');
+  $('saved').textContent = `${runs.length} in this browser, ${connected.length} connected${networks ? ` (${networks})` : ''}.`;
 }
 
 // ---------- screen ----------
@@ -122,7 +125,7 @@ function scan(onCode) {
       const found = jsQR(image.data, image.width, image.height, { inversionAttempts: 'dontInvert' });
       if (found?.data) {
         try { await onCode(found.data); scanning = false; return; }
-        catch (error) { if (error.message !== lastError) { lastError = error.message; log(`ignored a QR code: ${error.message}`); } }
+        catch (error) { if (error.message !== lastError) { lastError = error.message; log(`ignored a QR code: ${error.message}`); status(`Wrong QR code: ${error.message}. Scan the one on the other phone's test page.`, 'bad'); } }
       }
     }
     setTimeout(tick, 60);
@@ -179,6 +182,13 @@ function newSession(role) {
     setTimeout(() => findRoute(mine), 1500);
   };
   channel.onmessage = ({ data }) => session === mine && heard(mine, data);
+  // Without this, a saved log cannot tell a failed run from an abandoned one.
+  mine.waitTimer = setInterval(() => {
+    if (session !== mine || run.times.connected != null) { clearInterval(mine.waitTimer); return; }
+    if (run.times.codeShown == null) return;
+    const step = mine.accepted ? (role === 'host' ? 'both codes swapped' : 'waiting for the host to scan') : 'answer not scanned yet';
+    log(`not connected, ${step}: ${pc.connectionState} / ${pc.iceConnectionState} / ${channel.readyState}`);
+  }, 5000);
   probe(run);
   return mine;
 }
@@ -257,6 +267,7 @@ async function showCode(kind, s) {
 }
 
 async function accept(text, kind) {
+  if (/^https?:/i.test(text)) throw new Error('that is a web link, not a pairing code');
   const s = session;
   const code = unpack(text);
   if (code.type !== kind) throw new Error(`that is an ${code.type} code; need the ${kind}`);
@@ -324,6 +335,7 @@ function cameraFailed(error) {
 }
 
 function reset() {
+  if (session && session.run.times.connected == null) log('stopped before connecting');
   save();
   closeCamera();
   wakeLock?.release().catch(() => {});
