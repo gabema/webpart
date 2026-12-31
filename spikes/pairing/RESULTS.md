@@ -39,6 +39,7 @@ Edge 159 on the Android phone, all on shared Wi-Fi with the camera first.
 - The Android phone gave five usable addresses: one `192.168.0.x`, one public IPv4 and three global IPv6. That makes a version 10 QR code.
 - In the last run, the other device gave one `.local` name and no real address.
 - The last log ends after the answer was shown. It cannot show whether the host scanned it.
+- Gabe later said the host was an iPhone simulator, not a real iPhone. A simulator normally has no camera, which would explain both the `.local` name and the missing second scan. Its own log has not been received. Simulator runs do not count towards the tables above.
 
 ## B: offline
 
