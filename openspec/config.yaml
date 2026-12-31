@@ -1,0 +1,21 @@
+schema: spec-driven
+
+context: |
+  Bastion is a castle siege game for 2 to 4 nearby phones, built as an offline-first web app.
+  The starting brief is "Rampart-style phone game design.md". Once a behavior has a spec, the spec wins.
+  Lasting decisions are in docs/adr/. Follow accepted ADRs; do not treat proposed ones as settled.
+  C4 diagrams of the current structure are in docs/architecture/README.md.
+  Must work on iPhone Safari and Android Chrome, with no internet or server during a match.
+  Use original names, art and sound. Do not copy assets from Rampart.
+
+rules:
+  proposal:
+    - List the ADRs the change depends on, and say whether it needs a new one
+  specs:
+    - Describe observable game behavior, not implementation
+    - Give exact values for timers, sizes and scores, and cover edge cases as scenarios
+  design:
+    - Link to ADRs instead of repeating them. Put any new lasting decision in a new ADR
+  tasks:
+    - Include a task to update the C4 diagrams when the change adds, removes or reconnects an element
+    - Include tests for every rules engine scenario
