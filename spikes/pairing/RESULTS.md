@@ -1,6 +1,6 @@
 # Pairing results
 
-**No saved log shows a connection yet.** Gabe reported that A1 and A3 to A6 connected. The one log received so far, from Edge on the Android phone, has no hotspot runs and no connected runs. The connected runs may be saved in another browser. Until a log confirms them, the table says "Reported". Only numbers measured on real phones go in the phone tables. Steps are in [README.md](README.md).
+**No phone pairing is confirmed yet.** A1 and A3 to A6 were first reported as connected, but Gabe is not sure both phones showed **Connected**, and the one log received shows no connection. Those runs need repeating. Only numbers measured on real phones go in the phone tables. Steps are in [README.md](README.md).
 
 ## Phones
 
@@ -15,12 +15,12 @@
 
 | Run | Network | Host | Connected? | Tries | Host candidates | Guest candidates | Largest QR (characters) | First QR to connected | Median round trip |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A1 | Shared Wi-Fi | iPhone | Reported | | | | | | |
+| A1 | Shared Wi-Fi | iPhone | | | | | | | |
 | A2 | Shared Wi-Fi | Android | | | | | | | |
-| A3 | iPhone hotspot | iPhone | Reported | | | | | | |
-| A4 | iPhone hotspot | Android | Reported | | | | | | |
-| A5 | Android hotspot | iPhone | Reported | | | | | | |
-| A6 | Android hotspot | Android | Reported | | | | | | |
+| A3 | iPhone hotspot | iPhone | | | | | | | |
+| A4 | iPhone hotspot | Android | | | | | | | |
+| A5 | Android hotspot | iPhone | | | | | | | |
+| A6 | Android hotspot | Android | | | | | | | |
 | A3, camera later | iPhone hotspot | iPhone | | | | | | | |
 | A5, camera later | Android hotspot | iPhone | | | | | | | |
 
