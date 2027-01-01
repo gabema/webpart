@@ -61,6 +61,17 @@ Chrome 159 on the Android phone, guest on shared Wi-Fi. The host was meant to be
 - The phone began checking that address straight away, got no usable reply, and reported `failed` 15 s later.
 - This does not show whether the host scanned the answer.
 
+### Mac log, 20:12 on 2026-12-31
+
+Edge 159 on the Mac (not Safari), host on shared Wi-Fi, camera first. **Not connected** after 135 s. The Android phone's log for this run has not been received.
+
+- The offer was shown after 3.4 s: 115 characters (QR version 7) with one address.
+- The camera opened at 1280×720, but no QR code of any kind was read from it. The second scan never happened, so the two devices never tried a route. **This run says nothing about the network.**
+- The log does not show whether the phone scanned the offer or showed an answer, or whether its code was held up to the Mac's camera.
+- Edge gave a hidden `.local` name although the camera was open. Chrome on the same Mac gave a real address. The reason is not known.
+- This is not the other half of the 15:04 run: the time differs, and that host gave a real address.
+- Logs from page version `pairing-6` also give the page version, the number of camera pictures checked and how many held a QR code.
+
 ## B: offline
 
 | Question | iPhone | Android |
@@ -121,7 +132,7 @@ These use Safari on the Mac in place of the iPhone. They are partial evidence an
 
 | Run | Test | Result |
 | --- | --- | --- |
-| M1 | Shared Wi-Fi, Mac hosts | Not connected at 15:04; needs the Mac's log and a repeat |
+| M1 | Shared Wi-Fi, Mac hosts | Not connected at 15:04 (Mac's log missing) or at 20:12 (Edge; the Mac never read the answer). Repeat |
 | M2 | Shared Wi-Fi, Android hosts | |
 | M3 | Android hotspot, Mac hosts | |
 | M4 | Android hotspot, Android hosts | |

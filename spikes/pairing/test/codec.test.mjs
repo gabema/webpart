@@ -30,3 +30,11 @@ test('reports hide the device address', () => {
   assert.equal(describeAddress('172.20.10.3'), '172.20.10.x');
   assert.equal(describeAddress('2001:db8::1'), 'IPv6 global');
 });
+
+test('the page and its service worker name the same version', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const read = (name) => readFile(new URL(`../public/${name}`, import.meta.url), 'utf8');
+  const page = /const PAGE = '([^']+)'/.exec(await read('app.js'))?.[1];
+  assert.ok(page);
+  assert.equal(/const VERSION = '([^']+)'/.exec(await read('sw.js'))?.[1], page);
+});
