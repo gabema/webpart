@@ -22,7 +22,7 @@ These choices go beyond the design doc:
 
 Out of scope: connecting phones, pairing, the lobby, offline install, sound, final art, and changes to the rules. If playtests call for a rule change, such as rubble that does not block building, that is its own change.
 
-**ADRs:** depends on [0004](../../../docs/adr/0004-host-phone-is-authoritative.md), [0005](../../../docs/adr/0005-pure-rules-engine.md), [0008](../../../docs/adr/0008-rubble-and-cannons.md) and [0009](../../../docs/adr/0009-cannons-fire-for-the-whole-battle.md), all accepted. It needs one new ADR, 0010, for drawing the boards on Canvas and everything else with plain HTML. [ADR 0002](../../../docs/adr/0002-web-app-over-webrtc.md) is still proposed, but this work holds either way: its alternative wraps the same web app.
+**ADRs:** depends on [0004](../../../../docs/adr/0004-host-phone-is-authoritative.md), [0005](../../../../docs/adr/0005-pure-rules-engine.md), [0008](../../../../docs/adr/0008-rubble-and-cannons.md) and [0009](../../../../docs/adr/0009-cannons-fire-for-the-whole-battle.md), all accepted. It needs one new ADR, 0010, for drawing the boards on Canvas and everything else with plain HTML. [ADR 0002](../../../../docs/adr/0002-web-app-over-webrtc.md) is still proposed, but this work holds either way: its alternative wraps the same web app.
 
 ## Capabilities
 

@@ -19,9 +19,9 @@ See proposal.md for motivation. The rules engine in `src/engine/` is finished: i
 
 ### A session that treats every player alike
 
-`src/session/` holds a host session that owns the match state, turns real time into whole milliseconds of match time, and applies moves. It talks to every other player through a small transport interface, as [ADR 0005](../../../docs/adr/0005-pure-rules-engine.md) requires. Here the transport is in memory, and each opponent sits at the far end of one. Messages are copied as JSON on the way, so nothing can depend on shared objects.
+`src/session/` holds a host session that owns the match state, turns real time into whole milliseconds of match time, and applies moves. It talks to every other player through a small transport interface, as [ADR 0005](../../../../docs/adr/0005-pure-rules-engine.md) requires. Here the transport is in memory, and each opponent sits at the far end of one. Messages are copied as JSON on the way, so nothing can depend on shared objects.
 
-There are two kinds of message: a move toward the host, and an update with events and full state toward the guest. The two-phone change will replace full state in every update with the events and snapshots of [ADR 0006](../../../docs/adr/0006-events-snapshots-and-host-clock.md).
+There are two kinds of message: a move toward the host, and an update with events and full state toward the guest. The two-phone change will replace full state in every update with the events and snapshots of [ADR 0006](../../../../docs/adr/0006-events-snapshots-and-host-clock.md).
 
 *Alternative:* opponents that read the host's state directly. That is less code, but nothing would test the path that real guests use.
 
