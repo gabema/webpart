@@ -88,8 +88,9 @@ Edge 159 on the Mac hosted, and Edge 159 on Android was the guest (page `pairing
 - The Mac checked from 20:21:41 to 20:21:56, so both were trying for about 10 s, by their own clocks. Neither got a usable reply.
 - In the computer checks, a `failed` guest recovered as soon as the host's packets arrived. This phone never did, so probably nothing from the Mac reached it.
 - Checks on the Mac: its firewall is off, no VPN is configured, and four of five other addresses on the Wi-Fi answered a ping. It is not known which, if any, is the phone.
-- **Main suspect, not confirmed:** the macOS Local Network permission. The system's settings file holds several records for Edge, some allowing access and some denying it. Other possible causes are the router keeping Wi-Fi devices apart, or a block on the phone.
-- If it is the macOS permission, this failure says nothing about Android. iPhones have a similar Local Network permission, so check whether it affects Safari there.
+- **macOS blocking Edge: unlikely.** The system's settings file holds mixed Local Network records for Edge, but Edge on the Mac opens the router's page (Gabe's check).
+- **The browser's own local network permission: ruled out on the Mac.** Microsoft says [Chromium applies it to WebRTC from version 146](https://learn.microsoft.com/ecdn/how-to/configure-local-network-access-policy). In headless Chrome 159 and Edge 159 on the live page, the same 81 packets reached a `192.168.0.x` address on this Mac with the permission unanswered, denied or granted. Not tested on Android.
+- **Still possible:** the router keeping Wi-Fi devices apart, or something on the phone blocking the traffic. The next check is whether the phone can open a page served by the Mac.
 
 ## B: offline
 
@@ -152,7 +153,7 @@ These use Safari on the Mac in place of the iPhone. They are partial evidence an
 
 | Run | Test | Result |
 | --- | --- | --- |
-| M1 | Shared Wi-Fi, Mac hosts | Not connected at 15:04 (Mac's log missing) or at 20:12 (Edge; the second scan was not done). At 20:21 (Edge) both scans worked but no route did. Check Edge's Local Network permission, then repeat |
+| M1 | Shared Wi-Fi, Mac hosts | Not connected at 15:04 (Mac's log missing) or at 20:12 (Edge; the second scan was not done). At 20:21 (Edge) both scans worked but no route did. Check whether the phone can reach the Mac at all, then repeat |
 | M2 | Shared Wi-Fi, Android hosts | |
 | M3 | Android hotspot, Mac hosts | |
 | M4 | Android hotspot, Android hosts | |
