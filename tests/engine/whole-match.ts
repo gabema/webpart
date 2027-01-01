@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import {
   advance, applyMove, cannonTiles, createMatch, defaultConfig, findEnclosed, findFree, type MatchEvent, type MatchState, type Move, type Player, shapeAt, shapeTiles,
 } from "../../src/engine";
-import { at } from "./helpers";
+import { at } from "../helpers";
 
 type Random = () => number;
 

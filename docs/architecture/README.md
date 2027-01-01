@@ -1,6 +1,6 @@
 # Architecture
 
-C4 diagrams of the structure. Only the rules engine is built so far; the rest is planned. Reasons for the structure are in the [ADRs](../adr/README.md), and the gameplay brief is the [design doc](../../Rampart-style%20phone%20game%20design.md).
+C4 diagrams of the structure. So far one phone can play against computer opponents. Connecting phones and working offline are still planned. Reasons for the structure are in the [ADRs](../adr/README.md), and the gameplay brief is the [design doc](../../Rampart-style%20phone%20game%20design.md).
 
 ## Level 1: System context
 
@@ -67,29 +67,32 @@ flowchart TB
 
 ## Level 3: Components
 
-The parts of the web app. Dashed boxes are planned and may change.
+The parts of the web app. The dashed box is planned and may change.
 
 ```mermaid
 flowchart TB
     player["<b>Player</b><br/>[Person]"]
 
     subgraph app["Web app"]
-        input["<b>Input</b><br/>[Component, planned]<br/>Turns touches into moves"]
-        renderer["<b>Renderer</b><br/>[Component, planned]<br/>Draws the match"]
-        session["<b>Match session</b><br/>[Component, planned]<br/>Runs match time as host,<br/>follows the host as guest"]
+        screens["<b>Screens</b><br/>[Component: src/app]<br/>Start, match and result.<br/>Buttons and text"]
+        touch["<b>Touch</b><br/>[Component: src/touch]<br/>Turns touches into moves"]
+        display["<b>Display</b><br/>[Component: src/display]<br/>Layout, and boards on Canvas"]
+        practice["<b>Practice match</b><br/>[Component: src/practice]<br/>Computer opponents, settings<br/>and round summary"]
+        session["<b>Session</b><br/>[Component: src/session]<br/>Match time, and the host's<br/>copy of the match"]
         engine["<b>Rules engine</b><br/>[Component: src/engine]<br/>Judges moves, runs phases,<br/>keeps the match state"]
-        transport["<b>Transport</b><br/>[Component, planned]<br/>Sends messages between phones"]
+        webrtc["<b>WebRTC transport</b><br/>[Component, planned]<br/>Sends messages between phones"]
     end
 
     peer["<b>Web app on another phone</b><br/>[Container]"]
 
-    player -->|"Touches"| input
-    renderer -->|"Shows the match to"| player
-    input -->|"Sends moves to"| session
-    session -->|"As host, applies moves<br/>and advances time"| engine
-    session -->|"Passes state<br/>and events to"| renderer
-    session <-->|"Moves, events,<br/>snapshots"| transport
-    transport <-->|"Messages"| peer
+    player -->|"Touches"| screens
+    screens -->|"Asks what a touch means"| touch
+    screens -->|"Draws with"| display
+    screens -->|"Runs, and sends moves to"| practice
+    practice -->|"Plays through,<br/>opponents by in-memory transport"| session
+    session -->|"Applies moves<br/>and advances time"| engine
+    session <-.->|"Moves, events,<br/>snapshots"| webrtc
+    webrtc <-.->|"Messages"| peer
 
     classDef person fill:#0b3d75,stroke:#072a52,color:#fff
     classDef container fill:#2f7fd1,stroke:#1a66b8,color:#fff
@@ -97,10 +100,11 @@ flowchart TB
     classDef planned fill:#e8eef5,stroke:#1a66b8,color:#12304f,stroke-dasharray:5 5
     class player person
     class peer container
-    class engine built
-    class input,renderer,session,transport planned
+    class screens,touch,display,practice,session,engine built
+    class webrtc planned
     style app fill:none,stroke:#888,stroke-dasharray:5 5
 ```
 
 - The rules engine uses no browser APIs, network or clock ([ADR 0005](../adr/0005-pure-rules-engine.md)). Its rules are in the OpenSpec specs.
-- Only the host runs the engine ([ADR 0004](../adr/0004-host-phone-is-authoritative.md)).
+- Only the host runs the engine ([ADR 0004](../adr/0004-host-phone-is-authoritative.md)). In a practice match, the player is the host and each opponent is a guest.
+- Touch and layout decisions are plain functions, tested without a browser ([ADR 0010](../adr/0010-canvas-boards-html-controls.md)).

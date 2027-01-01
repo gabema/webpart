@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import { advance, applyMove, createMatch, defaultConfig, eliminate, type MatchState, type Move } from "../../src/engine";
 import {
   accept, addRing, ARM, at, battle, BATTLE, CHECK, fire, matchAt, ofType, openGround, player, REBUILD, reject, setGround, withPlayer,
-} from "./helpers";
+} from "../helpers";
 
 /** A valid placement of the current piece on open land at the bottom right. */
 const place = (state: MatchState, playerId: string): Move => ({

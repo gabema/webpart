@@ -13,6 +13,7 @@ One file per decision that outlasts a single change. Choices local to one change
 | [0007](0007-pause-on-dropout.md) | Pause on dropout, with no host migration | Accepted |
 | [0008](0008-rubble-and-cannons.md) | Rubble blocks one Rebuild and cannons cannot be destroyed | Accepted |
 | [0009](0009-cannons-fire-for-the-whole-battle.md) | Fix which cannons can fire when Battle starts | Accepted |
+| [0010](0010-canvas-boards-html-controls.md) | Draw boards on Canvas and everything else in plain HTML | Accepted |
 
 **Statuses:** Proposed, Accepted, Rejected, or Superseded by a later ADR. Once an ADR is accepted, change the decision by writing a new ADR and marking the old one superseded.
 

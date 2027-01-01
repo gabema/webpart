@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { advance, createMatch, defaultConfig, findEnclosed, type Ground } from "../../src/engine";
 import {
   accept, addRing, ARM, at, BATTLE, fire, isEnclosed, matchAt, openGround, player, REBUILD, reject, setGround, withPlayer,
-} from "./helpers";
+} from "../helpers";
 
 describe("Territory grid", () => {
   test("Grid limits", () => {

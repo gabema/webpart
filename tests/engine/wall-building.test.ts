@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { advance, defaultConfig, type MatchState, type Move, shapeAt, shapeTiles } from "../../src/engine";
-import { accept, ARM, at, CHECK, isEnclosed, matchAt, ofType, player, REBUILD, reject, setGround, withPlayer } from "./helpers";
+import { accept, ARM, at, CHECK, isEnclosed, matchAt, ofType, player, REBUILD, reject, setGround, withPlayer } from "../helpers";
 
 const place = (state: MatchState, playerId: string, col: number, row: number, rotation = 0): Move => ({
   type: "placePiece",

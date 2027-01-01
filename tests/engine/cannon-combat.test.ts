@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import { advance, defaultConfig, eliminate, type Move } from "../../src/engine";
 import {
   accept, addRing, ARM, at, battle, BATTLE, CHECK, fire, matchAt, ofType, openGround, player, REBUILD, reject, setGround, withPlayer,
-} from "./helpers";
+} from "../helpers";
 
 const cannon = (col: number, row: number): Move => ({ type: "placeCannon", playerId: "a", col, row });
 const second = defaultConfig.castles[1];

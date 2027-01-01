@@ -13,7 +13,7 @@ import {
   type Player,
   type Position,
   type Rejection,
-} from "../../src/engine";
+} from "../src/engine";
 
 /** When each phase of round 1 starts if no ball delays the end of Battle. */
 export const ARM = 10_250;

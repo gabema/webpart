@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { advance, eliminate, type MatchState, type Player } from "../../src/engine";
-import { accept, addRing, battle, BATTLE, CHECK, fire, matchAt, ofType, openGround, player, REBUILD, reject, withPlayer } from "./helpers";
+import { accept, addRing, battle, BATTLE, CHECK, fire, matchAt, ofType, openGround, player, REBUILD, reject, withPlayer } from "../helpers";
 
 /** Sets each player's points and destroyed walls. Players without walls fail the next Check with 0 land points. */
 function setUp(state: MatchState, players: Record<string, { score: number; walls?: number; fails?: boolean }>) {
