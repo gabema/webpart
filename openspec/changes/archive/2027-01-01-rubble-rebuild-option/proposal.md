@@ -31,7 +31,7 @@ None.
 
 ## Impact
 
-- **Decisions:** needs no new ADR, because this is a game rule and those are kept in the specs. Depends on ADRs [0004](../../../docs/adr/0004-host-phone-is-authoritative.md), [0005](../../../docs/adr/0005-pure-rules-engine.md) and [0011](../../../docs/adr/0011-full-state-with-every-change.md).
+- **Decisions:** needs no new ADR, because this is a game rule and those are kept in the specs. Depends on ADRs [0004](../../../../docs/adr/0004-host-phone-is-authoritative.md), [0005](../../../../docs/adr/0005-pure-rules-engine.md) and [0011](../../../../docs/adr/0011-full-state-with-every-change.md).
 - **Code:** the match settings and the check for free tiles in `src/engine`, saved choices in `src/practice`, the start screen and lobby in `src/app`, the summary in `src/session`, and the message checks in `src/two-player`.
 - **Other changes:** builds on `add-two-player-wifi`, which is still open. Phones with the published version must reload to play with a newer one, as with any update.
 - **Dependencies:** none added.

@@ -105,8 +105,12 @@ Rotate SHALL turn the hovering piece a quarter turn clockwise about its center, 
 The hovering piece SHALL show whether it can be placed where it is, using a sign other than color as well as color. Tiles that are blocked SHALL be marked.
 
 #### Scenario: Partly over rubble
-- **WHEN** 1 tile of the hovering piece is over rubble
+- **WHEN** Build on rubble is off and 1 tile of the hovering piece is over rubble
 - **THEN** the piece shows that it does not fit and that tile is marked
+
+#### Scenario: Over rubble that can be built on
+- **WHEN** Build on rubble is on and 1 tile of the hovering piece is over rubble, with the rest over open land
+- **THEN** the piece shows that it fits and no tile is marked
 
 ### Requirement: Placing a piece
 Place SHALL build the hovering piece where it is. The next piece SHALL then hover unrotated as close as possible to the same position. If the piece does not fit, nothing SHALL be built.
