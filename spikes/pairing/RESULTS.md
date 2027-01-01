@@ -90,7 +90,8 @@ Edge 159 on the Mac hosted, and Edge 159 on Android was the guest (page `pairing
 - Checks on the Mac: its firewall is off, no VPN is configured, and four of five other addresses on the Wi-Fi answered a ping. It is not known which, if any, is the phone.
 - **macOS blocking Edge: unlikely.** The system's settings file holds mixed Local Network records for Edge, but Edge on the Mac opens the router's page (Gabe's check).
 - **The browser's own local network permission: ruled out on the Mac.** Microsoft says [Chromium applies it to WebRTC from version 146](https://learn.microsoft.com/ecdn/how-to/configure-local-network-access-policy). In headless Chrome 159 and Edge 159 on the live page, the same 81 packets reached a `192.168.0.x` address on this Mac with the permission unanswered, denied or granted. Not tested on Android.
-- **Still possible:** the router keeping Wi-Fi devices apart, or something on the phone blocking the traffic. The next check is whether the phone can open a page served by the Mac.
+- **The router and Wi-Fi: ruled out.** At 20:30 the phone opened a plain page served by a script on the Mac. WebRTC route checks from the phone's browser reached the script and its replies got back (`connected` in about 1 s), and the phone answered 4 of 4 pings. That page was served from the Mac's own address, not the live site.
+- **Still possible:** the phone's browser treating the live site differently from a local page, or Edge on the Mac not exchanging this traffic with the phone.
 
 ## B: offline
 
@@ -153,7 +154,7 @@ These use Safari on the Mac in place of the iPhone. They are partial evidence an
 
 | Run | Test | Result |
 | --- | --- | --- |
-| M1 | Shared Wi-Fi, Mac hosts | Not connected at 15:04 (Mac's log missing) or at 20:12 (Edge; the second scan was not done). At 20:21 (Edge) both scans worked but no route did. Check whether the phone can reach the Mac at all, then repeat |
+| M1 | Shared Wi-Fi, Mac hosts | Not connected at 15:04 (Mac's log missing) or at 20:12 (Edge; the second scan was not done). At 20:21 (Edge) both scans worked but no route did. The Wi-Fi itself works; find out which browser blocks the route, then repeat |
 | M2 | Shared Wi-Fi, Android hosts | |
 | M3 | Android hotspot, Mac hosts | |
 | M4 | Android hotspot, Android hosts | |
