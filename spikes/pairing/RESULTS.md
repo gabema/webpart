@@ -93,21 +93,25 @@ Edge 159 on the Mac hosted, and Edge 159 on Android was the guest (page `pairing
 - **The router and Wi-Fi: ruled out.** At 20:30 the phone opened a plain page served by a script on the Mac. WebRTC route checks from the phone's browser reached the script and its replies got back (`connected` in about 1 s), and the phone answered 4 of 4 pings. That page was served from the Mac's own address, not the live site.
 - **Still possible:** the phone's browser treating the live site differently from a local page, or Edge on the Mac not exchanging this traffic with the phone.
 
-### Mac log, 20:46 on 2026-12-31: connected
+### Mac and Android logs, 20:46 on 2026-12-31: connected
 
-Edge 159 on the Mac hosted (page `pairing-8`), on shared Wi-Fi, camera first. The Android phone was the other device; its log has not been received. **Connected** by scanning both codes, with no STUN, TURN or signaling server.
+Edge 159 on the Mac hosted (page `pairing-8`), on shared Wi-Fi, camera first. Edge 159 on Android was the guest (also `pairing-8`). Both logs show **connected**, by scanning both codes, with no STUN, TURN or signaling server.
 
 | Measure | Result |
 | --- | --- |
-| Host's code | 99 characters (QR version 6) |
+| Codes | 99 characters each way (QR version 6) |
+| Guest's tap to offer scanned | 0.9 s |
+| Guest's tap to connected | 34.6 s |
 | Host's first QR to answer scanned | 41.3 s |
 | Answer scanned to connected | 0.2 s |
 | Host's first QR to connected | 41.5 s |
 | Route | `192.168.0.x` to `192.168.0.x`, direct |
-| Round trip | median 34 ms, 95% under 386 ms, worst 542 ms (108 pings) |
+| Round trip, Mac | median 34 ms, 95% under 386 ms, worst 542 ms (108 pings) |
+| Round trip, phone | median 24 ms, 95% under 373 ms, worst 531 ms (60 pings) |
 
 - The phone's route checks reached the Mac 8 s after the code was shown, so about 33 s of the 41.5 s was spent getting the phone's code in front of the Mac's camera.
-- After about 29 s connected, the Mac heard nothing for 3 s and logged a pause at 20:47:30, then `disconnected` at 20:47:33. The log ends there. What happened on the phone is not known.
+- After about 29 s connected, the Mac heard nothing for 3 s and logged a pause at 20:47:30, then `disconnected` at 20:47:33. The phone's copy has only 60 pings, so it was probably copied about 15 s after connecting, before the silence. It does not show the cause.
+- **The Mac answered the phone this time.** The phone had a working route 15 ms after it began checking, before the Mac scanned anything. At 20:21 the Mac showed no sign of the phone's checks, and the phone got no reply. So the difference was there from the first packets, not in the scanning.
 - **Why this run worked and 20:21 did not is not known.** In between, the Mac's page was reloaded to a newer version and Edge on the Mac opened the router's page. One success after one failure does not show that the problem is gone.
 
 ## B: offline
@@ -126,6 +130,8 @@ Edge 159 on the Mac hosted (page `pairing-8`), on shared Wi-Fi, camera first. Th
 | 3 | | | |
 
 ## D: lock and app switch
+
+Seen in the Android logs, not as a planned test: with the page hidden, Edge kept running it for about 60 s and then froze it (three times: 60, 61 and 61 s). None of those runs was connected.
 
 | Run | Phone and action | Recovered without scanning? | Longest silence |
 | --- | --- | --- | --- |
