@@ -110,7 +110,7 @@ Edge 159 on the Mac hosted (page `pairing-8`), on shared Wi-Fi, camera first. Ed
 | Round trip, phone | median 24 ms, 95% under 373 ms, worst 531 ms (60 pings) |
 
 - The phone's route checks reached the Mac 8 s after the code was shown, so about 33 s of the 41.5 s was spent getting the phone's code in front of the Mac's camera.
-- After about 29 s connected, the Mac heard nothing for 3 s and logged a pause at 20:47:30, then `disconnected` at 20:47:33. The phone's copy has only 60 pings, so it was probably copied about 15 s after connecting, before the silence. It does not show the cause.
+- After about 29 s connected, the Mac heard nothing for 3 s and logged a pause at 20:47:30, then `disconnected` at 20:47:33. The phone's copy has only 60 pings, so it was probably copied about 15 s after connecting, before the silence. Gabe confirmed switching apps on the phone after copying, which is the likely cause. The time of the switch was not logged.
 - **The Mac answered the phone this time.** The phone had a working route 15 ms after it began checking, before the Mac scanned anything. At 20:21 the Mac showed no sign of the phone's checks, and the phone got no reply. So the difference was there from the first packets, not in the scanning.
 - **Why this run worked and 20:21 did not is not known.** In between, the Mac's page was reloaded to a newer version and Edge on the Mac opened the router's page. One success after one failure does not show that the problem is gone.
 
@@ -132,6 +132,8 @@ Edge 159 on the Mac hosted (page `pairing-8`), on shared Wi-Fi, camera first. Ed
 ## D: lock and app switch
 
 Seen in the Android logs, not as a planned test: with the page hidden, Edge kept running it for about 60 s and then froze it (three times: 60, 61 and 61 s). None of those runs was connected.
+
+In the 20:46 run, Gabe switched apps on the phone while connected. The Mac then heard nothing, logged a pause after 3 s and `disconnected` about 3 s later. Its log ends there, so **whether the connection recovers on return is not known**. D6 still needs a planned run.
 
 | Run | Phone and action | Recovered without scanning? | Longest silence |
 | --- | --- | --- | --- |
