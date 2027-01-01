@@ -33,4 +33,4 @@ From the pairing spike, 2026-12-31 ([results](../../spikes/pairing/RESULTS.md)):
 - The second scan was missed at first, so the pairing screen must make it obvious.
 - Switching apps on the phone silenced the connection within seconds. Whether it recovers without new scans is not known.
 
-**Accept when** the spike shows two scans fit comfortably inside the 60 s pause in [ADR 0007](0007-pause-on-dropout.md). If not, consider room codes as an optional online path.
+**Accept when** the spike shows two scans fit comfortably inside the pause for a missing phone ([ADR 0007](0007-pause-on-dropout.md)). If not, consider room codes as an optional online path.

@@ -12,7 +12,7 @@ Guests need smooth animation and matching countdowns, but phone clocks differ an
 - The host sends accepted events, not frames. Each phone animates them.
 - The host sends a full snapshot at each phase change and on reconnect.
 - The host's clock is the match clock. Guests estimate their offset with pings on joining and at each phase change, keeping the sample with the shortest round trip.
-- The host judges moves by arrival time, accepts them up to 250 ms after a phase's displayed end, and sets the official fire time.
+- The host judges moves by arrival time, allows a little extra time after a phase's displayed end, and sets the official fire time. The allowance is in the [match-flow](../../openspec/specs/match-flow/spec.md) spec.
 
 ## Alternatives considered
 
@@ -23,4 +23,4 @@ Guests need smooth animation and matching countdowns, but phone clocks differ an
 
 - Traffic is small, and any drift is corrected at the next phase change.
 - Guests must undo a local preview when the host rejects a move.
-- The 250 ms allowance is a starting value to check on real devices.
+- The allowance for late moves needs checking on real devices.

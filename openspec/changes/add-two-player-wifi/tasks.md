@@ -47,8 +47,8 @@ Every scenario in the specs needs a test with the scenario's name, written in th
 ## 8. Real devices
 
 - [x] 8.1 Add the publishing script, update the spike's publishing command, and verify with a dry run that only `play/` would change
-- [ ] 8.2 After Gabe agrees to publish, publish the game, and verify that it opens at the new address, also in a browser that opened the spike before, and that the spike's page still works
-- [ ] 8.3 Add a two-phone section to `docs/playtesting.md` covering the steps below, and verify its commands and addresses
+- [x] 8.2 After Gabe agrees to publish, publish the game, and verify that it opens at the new address, also in a browser that opened the spike before, and that the spike's page still works
+- [x] 8.3 Add a two-phone section to `docs/playtesting.md` covering the steps below, and verify its commands and addresses
 - [ ] 8.4 With Gabe, pair the Android phone and the Mac 5 times, with each as host at least twice. Record every try below. If 2 or more fail, stop and decide with Gabe before going on
 - [ ] 8.5 With Gabe, play a full match, lock the Android phone for 10 s, switch apps for 10 s, and time scanning again 3 times. Record the results below. If any scan again takes over 50 s, ask Gabe about the 60 s limit
 - [ ] 8.6 With Gabe, pair and play one round with the router's internet cable unplugged, and verify the No internet scenario
@@ -70,6 +70,10 @@ Two copies of the game at 360 by 640 px on the development page, on one Mac. The
 - Practice: a one-round match played to its result.
 - All pairing screens fitted without scrolling.
 - The only console errors were refused vibrations, because browsers don't count scripted taps as touches.
+
+### Published, 2027-01-01
+
+Version `0c67e48`, at `https://gabema.github.io/webpart/play/`. Checked in Chrome on the Mac with a new profile: the game opened and a practice match started while the spike's service worker was active, and the spike's page still worked. The published script matched the build.
 
 ### Real devices
 

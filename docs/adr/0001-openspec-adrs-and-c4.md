@@ -14,10 +14,11 @@ Each one answers a different question:
 | Tool | Answers | Location |
 | --- | --- | --- |
 | OpenSpec | What does the game do, and what is changing? | `openspec/` |
-| ADRs | Why did we make a lasting decision? | `docs/adr/` |
+| ADRs | Why did we make a lasting technical decision? | `docs/adr/` |
 | C4 | What is the current structure? | `docs/architecture/` |
 
-- An OpenSpec change that makes a lasting decision adds an ADR, and its `design.md` links to it.
+- Game rules, including their timers and numbers, are kept only in the OpenSpec specs. A change to a rule needs no ADR, and its reasons go in the change's `proposal.md` and `design.md`.
+- An OpenSpec change that makes a lasting technical decision adds an ADR, and its `design.md` links to it.
 - A change that adds, removes or reconnects a C4 element updates the diagram in the same change.
 - C4 stops at the component level. Diagrams are Mermaid flowcharts in Markdown.
 - The design doc is the starting brief. Once a behavior has an OpenSpec spec, the spec wins.

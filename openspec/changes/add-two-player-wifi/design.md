@@ -92,7 +92,7 @@ A development-only page shows two copies of the game side by side, each the size
 ## Risks / Trade-offs
 
 - **The unexplained failure at 20:21 may return** → The game gives advice and a retry. Real-device tries are counted, and repeated failures stop the change for a decision on a relay server or Bluetooth.
-- **Scanning again may take longer than 60 s** → The only timed pairing took 41.5 s. Time three in the game. If any takes over 50 s, ask Gabe about a longer limit, which needs a new ADR to replace [0007](../../../docs/adr/0007-pause-on-dropout.md).
+- **Scanning again may take longer than 60 s** → The only timed pairing took 41.5 s. Time three in the game. If any takes over 50 s, ask Gabe about a longer limit, which changes the `two-player-match` spec.
 - **No iPhone to test on** → Build to the same web standards, and list iPhone as untested in the results.
 - **Slow moments on Wi-Fi** → In the spike, 5% of round trips took over about 380 ms, so a few last-moment moves will miss the 250 ms allowance. The summary shows round trips, so the allowance can be judged from real matches.
 - **The guest's phone receives the seed and could work out coming pieces** → Accepted between friends.

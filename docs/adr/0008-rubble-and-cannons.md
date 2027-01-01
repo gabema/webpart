@@ -1,6 +1,6 @@
 # 0008. Rubble blocks one Rebuild and cannons cannot be destroyed
 
-- **Status:** Accepted
+- **Status:** Retired. These are game rules, which are kept in the [cannon-combat](../../openspec/specs/cannon-combat/spec.md) and [wall-building](../../openspec/specs/wall-building/spec.md) specs. The text below is history and may not match the current rules
 - **Date:** 2026-12-31
 
 ## Context

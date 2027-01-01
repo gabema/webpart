@@ -9,9 +9,11 @@ Phones lock, take calls and lose Wi-Fi. Without a server, reconnecting may need 
 
 ## Decision
 
-- After 3 s without a heartbeat, the match pauses for up to 60 s. Timers and balls in the air freeze.
-- A returning guest reclaims their seat with a saved player ID. Play resumes from a snapshot after a 3 s countdown.
-- After 60 s, a missing guest is eliminated. A missing host ends the match with no winner.
+- The match pauses while a phone is missing, up to a limit. Phones notice by missing heartbeats.
+- A returning guest reclaims their seat with a saved player ID and continues from the host's state.
+- The host role never moves to another phone. If the host does not return, the match cannot go on.
+
+The time limits and what happens when they run out are game rules, kept in the `two-player-match` spec.
 
 ## Alternatives considered
 
@@ -20,6 +22,5 @@ Phones lock, take calls and lose Wi-Fi. Without a server, reconnecting may need 
 
 ## Consequences
 
-- Short interruptions are forgiven, but one player can hold everyone up for a minute.
+- Short interruptions are forgiven, but one player can hold everyone up until the limit.
 - The match state exists only on the host, so losing the host loses the match.
-- If the spike shows 60 s is too short to rescan, supersede this with a longer limit.

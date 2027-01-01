@@ -1,6 +1,6 @@
 # 0009. Fix which cannons can fire when Battle starts
 
-- **Status:** Accepted
+- **Status:** Retired. This is a game rule, which is kept in the [cannon-combat](../../openspec/specs/cannon-combat/spec.md) spec. The text below is history and may not match the current rules
 - **Date:** 2026-12-31
 
 ## Context
