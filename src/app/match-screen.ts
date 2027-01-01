@@ -1,11 +1,12 @@
 import type { Phase, Player } from "../engine";
 import { drawBalls, drawBoard, drawClaim, drawHover, drawSmallBoard, prepareCanvas } from "../display/draw";
-import { isSideways, layoutFor, mustPause } from "../display/layout";
+import { isSideways, layoutFor } from "../display/layout";
 import { phaseNames, vibrate, viewMatch } from "../display/match-view";
-import { type PracticeMatch, YOU } from "../practice/practice-match";
+import type { Match, UndoReason } from "../session/match";
 import {
   blockedTiles, type BoardPoint, cannonAt, claimAt, dragTo, fireAt, type Hover, hoverNext, hoverTiles, placeHover, rotate, type TouchResult,
 } from "../touch/touch";
+import { coverFor } from "./cover";
 import { h, onPress } from "./dom";
 import { type FlowAction, nextFlow } from "./flow";
 
@@ -13,10 +14,18 @@ const SMALL_TILE = 2.5;
 const BANNER_MS = 1_000;
 const NOTICE_MS = 1_500;
 
+const undoNotices: Partial<Record<UndoReason, string>> = {
+  "wrong-phase": "Too late for that",
+  "phase-closed": "Too late for that",
+  paused: "The match was paused, so that didn't count",
+  disconnected: "The connection dropped, so that didn't count",
+};
+
 /** Shows a match and turns touches into moves until the match ends or the player leaves. */
 export function createMatchScreen(
-  match: PracticeMatch,
+  match: Match,
   onDone: (action: Extract<FlowAction, "finish" | "leave">) => void,
+  onScan: () => void = () => {},
 ): { element: HTMLElement; stop: () => void } {
   const { cols, rows } = match.state.config;
   let flow = nextFlow({ screen: "start" }, "start");
@@ -54,7 +63,7 @@ export function createMatchScreen(
       h("span", {}, h("b", {}, match.names.get(player.id)!), score),
     );
     onPress(button, () => {
-      if (player.id !== YOU && match.state.phase === "battle") chosenOpponent = player.id;
+      if (player.id !== match.myId && match.state.phase === "battle") chosenOpponent = player.id;
     });
     return { id: player.id, button, canvas, score, drawn: null as readonly unknown[] | null };
   });
@@ -62,8 +71,9 @@ export function createMatchScreen(
   const coverTitle = h("div", { className: "big" });
   const coverText = h("p");
   const resumeButton = h("button", { type: "button", className: "primary" }, "Resume");
+  const scanButton = h("button", { type: "button", className: "primary", onclick: onScan }, "Scan again");
   const coverLeave = h("button", { type: "button" }, "Leave");
-  const cover = h("div", { className: "cover", hidden: true }, coverTitle, coverText, h("div", { className: "row" }, resumeButton, coverLeave));
+  const cover = h("div", { className: "cover", hidden: true }, coverTitle, coverText, h("div", { className: "row" }, resumeButton, scanButton, coverLeave));
 
   const element = h(
     "div",
@@ -78,7 +88,7 @@ export function createMatchScreen(
 
   // Moves
 
-  const me = (): Player => match.state.players.find(({ id }) => id === YOU)!;
+  const me = (): Player => match.state.players.find(({ id }) => id === match.myId)!;
   const running = (): boolean => match.clock.status === "running";
 
   function act(result: TouchResult): boolean {
@@ -101,13 +111,13 @@ export function createMatchScreen(
     const { state } = match;
     switch (state.phase) {
       case "claim":
-        act(claimAt(state, YOU, point));
+        act(claimAt(state, match.myId, point));
         break;
       case "arm":
         act(cannonAt(state, me(), point));
         break;
       case "battle":
-        act(fireAt(state, me(), viewMatch(state, YOU, chosenOpponent).mainBoard, point));
+        act(fireAt(state, me(), viewMatch(state, match.myId, chosenOpponent).mainBoard, point));
         break;
       case "rebuild":
         if (dragPointer !== null) break;
@@ -157,7 +167,7 @@ export function createMatchScreen(
   const screenSize = () => ({ hidden: document.hidden, width: window.innerWidth, height: window.innerHeight });
   const checkScreen = (): void => {
     const size = screenSize();
-    if (mustPause(size)) match.clock.pause();
+    match.setScreen({ hidden: size.hidden, sideways: isSideways(size.width, size.height) });
     const layout = layoutFor(size.width, size.height, cols, rows, match.state.players.length);
     tile = layout.tile;
   };
@@ -179,6 +189,10 @@ export function createMatchScreen(
     }
   });
 
+  match.onUndo((reason) => {
+    notice = { text: undoNotices[reason] ?? "That didn't count", until: performance.now() + NOTICE_MS };
+  });
+
   function showBanner(phase: Phase): void {
     banner.textContent = phaseNames[phase];
     bannerUntil = performance.now() + BANNER_MS;
@@ -186,8 +200,8 @@ export function createMatchScreen(
   }
 
   function draw(now: number): void {
-    const { state, clock } = match;
-    const view = viewMatch(state, YOU, chosenOpponent);
+    const { state } = match;
+    const view = viewMatch(state, match.myId, chosenOpponent);
     if (state.phase === "battle") chosenOpponent = view.mainBoard;
 
     title.textContent = view.title;
@@ -199,6 +213,8 @@ export function createMatchScreen(
     status.textContent = view.cannonStatus ?? "";
     status.hidden = view.cannonStatus === null;
     const building = state.phase === "rebuild" && me().active;
+    // A piece that the host refused comes back into the player's hand.
+    if (building && (hover?.piece ?? null) !== me().piece) hover = hoverNext(state, me(), hover);
     rotateButton.hidden = placeButton.hidden = !building;
     leaveButton.hidden = me().active;
     banner.hidden = now >= bannerUntil;
@@ -208,7 +224,7 @@ export function createMatchScreen(
     drawBoard(ctx, state, shown, tile);
     if (state.phase === "claim" && shown.home !== null) drawClaim(ctx, state, state.config.castles[shown.home]!, tile);
     if (building && hover) drawHover(ctx, hoverTiles(state, hover), blockedTiles(state, me(), hover), tile);
-    drawBalls(ctx, state, shown.id, YOU, tile);
+    drawBalls(ctx, state, shown.id, match.myId, tile);
 
     view.smallBoards.forEach((small, index) => {
       const parts = smallBoards[index]!;
@@ -224,20 +240,21 @@ export function createMatchScreen(
 
     const leaving = flow.screen === "match" && flow.confirmingLeave;
     const { width, height } = screenSize();
-    const sideways = isSideways(width, height);
-    cover.hidden = clock.status === "running";
-    const counting = clock.status === "resuming";
-    coverTitle.textContent = counting ? String(clock.secondsToResume) : leaving ? "Leave this match?" : "Paused";
-    coverText.textContent = counting ? "Get ready" : sideways ? "Turn your phone upright to play" : leaving ? "It will be lost." : "";
+    const shownCover = coverFor(match, { leaving, sideways: isSideways(width, height) });
+    cover.hidden = shownCover === null;
+    if (!shownCover) return;
+    coverTitle.textContent = shownCover.title;
+    coverText.textContent = shownCover.text;
     resumeButton.textContent = leaving ? "Stay" : "Resume";
-    resumeButton.hidden = counting || sideways;
-    coverLeave.hidden = counting;
+    resumeButton.hidden = !shownCover.resume;
+    scanButton.hidden = !shownCover.scan;
+    coverLeave.hidden = !shownCover.leave;
   }
 
   let request = requestAnimationFrame(function loop(now) {
     match.frame(now);
     draw(now);
-    if (match.state.phase === "finished") return onDone("finish");
+    if (match.over) return onDone("finish");
     request = requestAnimationFrame(loop);
   });
 

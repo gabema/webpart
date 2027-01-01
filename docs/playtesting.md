@@ -18,6 +18,41 @@ While this runs, anyone on the same network can open the page. Press Ctrl+C to s
 
 To play on the computer instead, run `npm run dev`.
 
+## Play on two phones
+
+Pairing uses the camera, which browsers only allow on secure pages. So two phones use the published game, not the address above:
+
+**https://gabema.github.io/webpart/play/**
+
+To publish the current version, commit everything, then run:
+
+```bash
+npm run publish:game
+```
+
+Add `-- --dry-run` to see what would change without publishing. GitHub takes a minute or two to show the new version. Both phones need the same one, so reload both.
+
+1. Put both phones on the same Wi-Fi, not a guest network. A computer with a camera can stand in for one of them.
+2. One player taps **Host** and the other **Join**. Allow the camera.
+3. The guest points their phone at the host's code.
+4. The guest's phone shows a new code. The host points their phone at it.
+5. The host taps **Start**.
+
+If it does not connect, tap **Try again** on the host and **Start over** on the guest, and write down that the try failed.
+
+What to try:
+
+- [ ] Pair 5 times, with each device as host at least twice. Count the failures.
+- [ ] Play a full match. Do both phones always show the same thing?
+- [ ] Lock one phone for 10 s, then unlock it. Does play resume by itself?
+- [ ] Switch to another app for 10 s and come back.
+- [ ] Turn one phone's Wi-Fi off and on, then tap **Scan again** on both. Time it from the pause until play resumes. The limit is 60 s. Do this 3 times.
+- [ ] Unplug the router's internet cable after both phones have opened the game. Do pairing and a round still work?
+
+**Copy summary** on each phone includes the connection's round trips.
+
+To try both sides on one computer without cameras, run `npm run dev` and open `http://localhost:5173/dev/two-phones.html`.
+
 ## Check the controls
 
 Try these on both an iPhone and an Android phone. Automated tests cannot judge them.

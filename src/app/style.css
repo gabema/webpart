@@ -367,3 +367,116 @@ textarea {
 [hidden] {
   display: none !important;
 }
+
+/* Two phones */
+
+.group {
+  display: grid;
+  gap: 12px;
+}
+
+.name {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.name input {
+  min-width: 0;
+  height: 48px;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  padding: 0 12px;
+  background: var(--river-deep);
+  color: var(--text);
+  /* Smaller text makes iPhones zoom in on the field. */
+  font: 16px system-ui, sans-serif;
+}
+
+button:disabled {
+  opacity: 0.45;
+}
+
+.players {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.players li {
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--panel);
+  font-weight: 600;
+}
+
+.pairing {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  overflow-y: auto;
+  padding: max(12px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom));
+  background: var(--river);
+  text-align: center;
+}
+
+.pairing h1 {
+  font-size: 21px;
+}
+
+.pairing p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.pairing p:empty {
+  display: none;
+}
+
+.pairing .progress,
+.pairing .note {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pairing .hint {
+  color: var(--danger);
+}
+
+.pairing .qr {
+  width: min(300px, 46vh);
+  height: auto;
+  border-radius: 8px;
+  image-rendering: pixelated;
+}
+
+.pairing video {
+  flex: 1;
+  width: 100%;
+  min-height: 90px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: var(--river-deep);
+}
+
+/* The camera keeps running while it is not shown, so it stays on the page. */
+.pairing video.off {
+  position: absolute;
+  flex: none;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  opacity: 0;
+}
+
+.pairing .row {
+  width: min(100%, 320px);
+  margin-top: auto;
+}

@@ -1,4 +1,4 @@
-import { advance, applyMove, type MatchEvent, type MatchState, type Move, type Rejection } from "../engine";
+import { advance, applyMove, eliminate, type MatchEvent, type MatchState, type Move, type Rejection } from "../engine";
 import type { ToGuest, ToHost, Transport } from "./transport";
 
 type Listener = (events: readonly MatchEvent[], state: MatchState) => void;
@@ -38,6 +38,11 @@ export class HostSession {
     const { state, events, rejection } = applyMove(this.current, move, this.current.time);
     this.publish(state, events);
     return rejection;
+  }
+
+  eliminate(playerId: string): void {
+    const { state, events } = eliminate(this.current, [playerId], this.current.time);
+    this.publish(state, events);
   }
 
   private publish(state: MatchState, events: readonly MatchEvent[]): void {

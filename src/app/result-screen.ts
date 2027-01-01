@@ -1,11 +1,12 @@
 import { resultTitle } from "../display/match-view";
-import { type PracticeMatch, YOU } from "../practice/practice-match";
-import { copyText, describeRebuild, summaryText } from "../practice/summary";
+import type { Match } from "../session/match";
+import { copyText, describeRebuild, summaryText } from "../session/summary";
 import { h } from "./dom";
 
-export function createResultScreen(match: PracticeMatch, onRematch: () => void, onLeave: () => void): HTMLElement {
-  const { state, names, summary, choices, seed } = match;
-  const text = summaryText(summary.rounds, names, choices, seed);
+/** `next` holds the buttons for what comes after the match. */
+export function createResultScreen(match: Match, next: HTMLElement): HTMLElement {
+  const { state, names, summary, setup, ending } = match;
+  const text = summaryText(summary.rounds, names, setup, state.config);
   const copied = h("p");
   copied.setAttribute("role", "status");
   const byHand = h("textarea", { readOnly: true, value: text, hidden: true });
@@ -28,7 +29,8 @@ export function createResultScreen(match: PracticeMatch, onRematch: () => void, 
   return h(
     "div",
     { className: "page" },
-    h("h1", {}, resultTitle(state.result?.winners ?? [], names, YOU)),
+    h("h1", {}, ending?.title ?? resultTitle(state.result?.winners ?? [], names, match.myId)),
+    ...(ending ? [h("p", {}, ending.text)] : []),
     h(
       "table",
       {},
@@ -38,16 +40,11 @@ export function createResultScreen(match: PracticeMatch, onRematch: () => void, 
         {},
         ...state.players.map(({ id, score, wallsDestroyed }) => {
           const round = summary.outIn.get(id);
-          return row(names.get(id)!, score, wallsDestroyed, round === undefined ? "-" : `Round ${round}`);
+          return row(names.get(id)!, score, wallsDestroyed, round === undefined ? "-" : round === 0 ? "Claim" : `Round ${round}`);
         }),
       ),
     ),
-    h(
-      "div",
-      { className: "row" },
-      h("button", { type: "button", className: "primary", onclick: onRematch }, "Rematch"),
-      h("button", { type: "button", onclick: onLeave }, "Change settings"),
-    ),
+    next,
     h("h2", {}, "Round summary"),
     h("p", {}, "Rebuild shows the time left when a castle was enclosed again."),
     h(

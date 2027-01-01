@@ -1,6 +1,5 @@
-import { findEnclosed, type MatchEvent, type MatchState, type Player } from "../engine";
+import { type Config, findEnclosed, type MatchEvent, type MatchState, type Player } from "../engine";
 import { secondsLeft } from "../display/match-view";
-import type { Choices } from "./choices";
 
 export type RebuildResult =
   | { readonly kind: "neverOpen" }
@@ -18,11 +17,26 @@ export interface PlayerRound {
 /** One entry per round, holding the players who were in it. */
 export type Summary = Map<string, PlayerRound>[];
 
+export interface SavedSummary {
+  readonly rounds: readonly (readonly (readonly [string, PlayerRound])[])[];
+  readonly outIn: readonly (readonly [string, number])[];
+}
+
 /** Collects the round summary while a match is played. */
 export class SummaryCollector {
-  readonly rounds: Summary = [];
+  readonly rounds: Summary;
   /** The round in which each eliminated player went out. */
-  readonly outIn = new Map<string, number>();
+  readonly outIn: Map<string, number>;
+
+  constructor(saved: SavedSummary = { rounds: [], outIn: [] }) {
+    this.rounds = saved.rounds.map((round) => new Map(round.map(([id, entry]) => [id, { ...entry }])));
+    this.outIn = new Map(saved.outIn);
+  }
+
+  /** Plain data that can be sent to another phone. */
+  save(): SavedSummary {
+    return { rounds: this.rounds.map((round) => [...round]), outIn: [...this.outIn] };
+  }
 
   /** Must be called for every update, with the state right after its events. */
   update(events: readonly MatchEvent[], state: MatchState): void {
@@ -95,16 +109,20 @@ export function describeRebuild(rebuild: RebuildResult): string {
   }
 }
 
+export function describeTimers({ armMs, battleMs, rebuildMs, flightMs }: Config): string {
+  return `Arm ${armMs / 1000} s, Battle ${battleMs / 1000} s, Rebuild ${rebuildMs / 1000} s, ball flight ${flightMs / 1000} s`;
+}
+
 export function summaryText(
   summary: Summary,
   names: ReadonlyMap<string, string>,
-  choices: Choices,
-  seed: number,
+  setup: string,
+  config: Config,
 ): string {
   const lines = [
     "Bastion playtest",
-    `Opponents: ${choices.opponents}, level: ${choices.level}, seed: ${seed}`,
-    `Arm ${choices.armSeconds} s, Battle ${choices.battleSeconds} s, Rebuild ${choices.rebuildSeconds} s, ball flight ${choices.flightSeconds} s`,
+    setup,
+    describeTimers(config),
   ];
   summary.forEach((players, index) => {
     lines.push("", `Round ${index + 1}`);

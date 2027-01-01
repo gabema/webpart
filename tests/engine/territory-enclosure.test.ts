@@ -102,7 +102,7 @@ describe("Enclosed tiles", () => {
     expect(isEnclosed(cannon, 5, 5)).toBe(false);
   });
 
-  test("matches a separately written version on random grids", () => {
+  test("matches a separately written version on random grids", async () => {
     // Repeatedly spreads "reachable" to neighbors until nothing changes.
     const reference = (ground: readonly Ground[]): boolean[] => {
       const reachable = ground.map(
@@ -127,7 +127,7 @@ describe("Enclosed tiles", () => {
       { weight: 2, arbitrary: fc.constant<Ground>("open") },
       { weight: 1, arbitrary: fc.constant<Ground>("rubble") },
     );
-    fc.assert(
+    await fc.assert(
       fc.property(fc.array(tile, { minLength: 320, maxLength: 320 }), (ground) => {
         const expected = reference(ground);
         if (expected.includes(true)) withEnclosed += 1;

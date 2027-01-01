@@ -14,10 +14,10 @@ node --test spikes/pairing/test/codec.check.mjs
 
 On a computer, open `http://localhost:8137` in two tabs and swap codes under "No camera? Copy and paste codes". Phones need an HTTPS address for the camera and offline use.
 
-The phones use `https://gabema.github.io/webpart/`, served by GitHub Pages from the `gh-pages` branch, which holds only the contents of `public/`. To update it, commit, then run:
+The phones use `https://gabema.github.io/webpart/`, served by GitHub Pages from the top of the `gh-pages` branch. The game is in `play/` on the same branch, so do not replace the whole branch. To update this page, commit, then run:
 
 ```bash
-git push origin "$(git subtree split --prefix spikes/pairing/public)":refs/heads/gh-pages
+npm run publish:game -- --spike
 ```
 
 After changing any file in `public/`, raise `VERSION` in `sw.js`, or phones keep the old copy.

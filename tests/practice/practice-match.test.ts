@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import { createMatch, defaultConfig, findEnclosed, type MatchState } from "../../src/engine";
 import { randomInt } from "../../src/engine/random";
 import { nextFlow } from "../../src/app/flow";
-import { mustPause } from "../../src/display/layout";
+import { isSideways } from "../../src/display/layout";
 import { viewMatch } from "../../src/display/match-view";
 import { defaultChoices } from "../../src/practice/choices";
 import { aim, type Level, levels, Opponent } from "../../src/practice/opponent";
@@ -173,10 +173,14 @@ describe("Pausing", () => {
 
 describe("Sideways phone", () => {
   test("Phone is turned", () => {
-    expect(mustPause({ hidden: false, width: 640, height: 360 })).toBe(true);
-    expect(mustPause({ hidden: false, width: 360, height: 640 })).toBe(false);
-    expect(mustPause({ hidden: false, width: 1280, height: 800 })).toBe(false);
-    expect(mustPause({ hidden: true, width: 360, height: 640 })).toBe(true);
+    expect(isSideways(640, 360)).toBe(true);
+    expect(isSideways(360, 640)).toBe(false);
+    expect(isSideways(1280, 800)).toBe(false);
+    for (const screen of [{ hidden: true, sideways: false }, { hidden: false, sideways: true }]) {
+      const { match } = new Played();
+      match.setScreen(screen);
+      expect(match.clock.status).toBe("paused");
+    }
     const played = new Played();
     played.match.clock.pause();
     played.match.clock.resume();

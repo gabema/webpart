@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bastion on two phones</title>
+    <style>
+      body { display: flex; gap: 16px; margin: 0; padding: 8px; background: #555; color: #fff; font: 14px system-ui; }
+      iframe { width: 360px; height: 640px; border: 0; }
+      .bar { display: flex; gap: 6px; height: 32px; }
+    </style>
+  </head>
+  <body>
+    <!-- For development only. Each phone's camera sees the code on the other one. -->
+    <div><div class="bar" data-phone="0"></div><iframe src="phone.html?id=0"></iframe></div>
+    <div><div class="bar" data-phone="1"></div><iframe src="phone.html?id=1"></iframe></div>
+    <script type="module">
+      for (const bar of document.querySelectorAll(".bar")) {
+        const phone = () => window.frames[Number(bar.dataset.phone)];
+        const add = (label, action) => {
+          const button = document.createElement("button");
+          button.textContent = label;
+          button.onclick = () => action(phone().controls);
+          bar.append(button);
+        };
+        add("Lock", (controls) => controls.lock(true));
+        add("Unlock", (controls) => controls.lock(false));
+        add("Cut Wi-Fi", (controls) => controls.cut(true));
+        add("Restore Wi-Fi", (controls) => controls.cut(false));
+        add("Reload", () => phone().location.reload());
+      }
+    </script>
+  </body>
+</html>

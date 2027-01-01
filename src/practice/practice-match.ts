@@ -1,10 +1,11 @@
 import { createMatch, type MatchEvent, type MatchState, type Move, type Rejection } from "../engine";
 import { MatchClock } from "../session/clock";
 import { HostSession } from "../session/host";
+import type { Match, ScreenStatus } from "../session/match";
+import { SummaryCollector } from "../session/summary";
 import { createMemoryTransport } from "../session/transport";
 import { type Choices, configFor } from "./choices";
 import { Opponent } from "./opponent";
-import { SummaryCollector } from "./summary";
 
 export const YOU = "you";
 const opponentNames = ["Ash", "Elm", "Fir"];
@@ -12,7 +13,12 @@ const opponentNames = ["Ash", "Elm", "Fir"];
 const TICK_MS = 50;
 
 /** A match between the player, who hosts, and computer opponents. */
-export class PracticeMatch {
+export class PracticeMatch implements Match {
+  readonly myId = YOU;
+  readonly ending = null;
+  readonly pausedBy = null;
+  readonly waitingFor = null;
+  readonly leaveText = "It will be lost.";
   readonly clock = new MatchClock();
   readonly summary = new SummaryCollector();
   readonly names: ReadonlyMap<string, string>;
@@ -37,6 +43,22 @@ export class PracticeMatch {
 
   get state(): MatchState {
     return this.session.state;
+  }
+
+  get over(): boolean {
+    return this.state.phase === "finished";
+  }
+
+  get setup(): string {
+    return `Opponents: ${this.choices.opponents}, level: ${this.choices.level}, seed: ${this.seed}`;
+  }
+
+  onUndo(): void {
+    // The rules judge the player's moves at once, so none is ever taken back.
+  }
+
+  setScreen({ hidden, sideways }: ScreenStatus): void {
+    if (hidden || sideways) this.clock.pause();
   }
 
   onUpdate(listener: (events: readonly MatchEvent[], state: MatchState) => void): void {

@@ -4,8 +4,24 @@ import { h } from "./dom";
 
 const levelNames: Record<Level, string> = { easy: "Easy", normal: "Normal", hard: "Hard" };
 
-export function createStartScreen(saved: Choices, onStart: (choices: Choices) => void): HTMLElement {
+export interface TwoPhones {
+  readonly name: string;
+  /** Why two phones cannot be connected here, or null if they can. */
+  readonly problem: string | null;
+  readonly onPlay: (role: "host" | "guest", name: string, choices: Choices) => void;
+}
+
+export function createStartScreen(saved: Choices, onStart: (choices: Choices) => void, twoPhones: TwoPhones): HTMLElement {
   let choices = saved;
+
+  const nameInput = h("input", { type: "text", id: "name", value: twoPhones.name, maxLength: 12, autocomplete: "off", placeholder: "Player" });
+  const playButton = (role: "host" | "guest", label: string): HTMLElement =>
+    h("button", {
+      type: "button",
+      className: "primary",
+      disabled: twoPhones.problem !== null,
+      onclick: () => twoPhones.onPlay(role, nameInput.value, choices),
+    }, label);
 
   const outputs = new Map<Timer, HTMLOutputElement>();
   const showTimers = (): void => {
@@ -35,6 +51,15 @@ export function createStartScreen(saved: Choices, onStart: (choices: Choices) =>
     { className: "page" },
     h("h1", {}, "Bastion"),
     h("p", {}, "Fire at your rivals' walls, then rebuild your own before time runs out. Stay in by keeping a castle enclosed."),
+    h(
+      "section",
+      { className: "group" },
+      h("h2", {}, "Two phones"),
+      h("p", {}, twoPhones.problem ?? "Both on the same Wi-Fi. One taps Host and the other taps Join."),
+      h("label", { className: "name", htmlFor: "name" }, h("span", {}, "Your name"), nameInput),
+      h("div", { className: "row" }, playButton("host", "Host"), playButton("guest", "Join")),
+    ),
+    h("h2", {}, "Practice against the computer"),
     options("Opponents", [1, 2, 3].map((n) => [n, String(n)]), choices.opponents, (opponents) => {
       choices = { ...choices, opponents };
     }),

@@ -8,6 +8,7 @@
     "dev:phone": "vite --host",
     "build": "vite build",
     "test": "vitest run",
+    "publish:game": "node scripts/publish.mjs",
     "typecheck": "tsc -p src/engine && tsc -p ."
   },
   "devDependencies": {
@@ -16,5 +17,9 @@
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^2.0.4"
   }
 }

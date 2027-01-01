@@ -1,6 +1,6 @@
 # 0006. Sync with events, snapshots and the host clock
 
-- **Status:** Accepted
+- **Status:** Accepted. The first two points of the decision are replaced by [ADR 0011](0011-full-state-with-every-change.md)
 - **Date:** 2026-12-31
 
 ## Context

@@ -27,7 +27,3 @@ export function layoutFor(width: number, height: number, cols: number, rows: num
 export function isSideways(width: number, height: number): boolean {
   return width > height && height < 500;
 }
-
-export function mustPause(screen: { hidden: boolean; width: number; height: number }): boolean {
-  return screen.hidden || isSideways(screen.width, screen.height);
-}

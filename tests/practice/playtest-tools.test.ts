@@ -1,8 +1,9 @@
 import { describe, expect, test } from "vitest";
 import { advance, applyMove, defaultConfig, type MatchState, shapeAt } from "../../src/engine";
 import { type Choices, configFor, defaultChoices, loadChoices, resetTimers, saveChoices } from "../../src/practice/choices";
-import { copyText, SummaryCollector, summaryText } from "../../src/practice/summary";
+import { copyText, SummaryCollector, summaryText } from "../../src/session/summary";
 import { BATTLE, CHECK, matchAt, ofType, player, REBUILD, setGround, withPlayer } from "../helpers";
+import { World } from "../two-player/world";
 import { Played } from "./play";
 
 function fakeStorage(start?: string): () => Storage {
@@ -127,8 +128,8 @@ describe("Copying the summary", () => {
   test("Copy", async () => {
     const played = new Played({ rebuildSeconds: 30 }, 42);
     played.runUntil(() => played.match.state.phase === "finished");
-    const { summary, names, choices, seed } = played.match;
-    const text = summaryText(summary.rounds, names, choices, seed);
+    const { summary, names, setup, state } = played.match;
+    const text = summaryText(summary.rounds, names, setup, state.config);
     expect(text).toContain("Opponents: 1, level: normal, seed: 42");
     expect(text).toContain("Arm 10 s, Battle 15 s, Rebuild 30 s, ball flight 2 s");
     expect(text).toMatch(/Round 1\nYou: \d+ walls lost, 0 pieces placed, rebuild (never open|out)/);
@@ -140,5 +141,12 @@ describe("Copying the summary", () => {
   test("Clipboard is not available", async () => {
     expect(await copyText("text", undefined)).toBe(false);
     expect(await copyText("text", { writeText: () => Promise.reject(new Error("Not allowed")) })).toBe(false);
+  });
+
+  test("Summary of a two-phone match", () => {
+    const world = new World({ delay: () => 17 }).play().run(5_000);
+    const text = summaryText(world.g.summary.rounds, world.g.names, world.g.setup, world.g.state.config);
+    expect(text).toMatch(/Two phones, this phone was the guest, seed: 1, round trip: median \d+ ms, slowest \d+ ms/);
+    expect(world.h.setup).toContain("this phone hosted");
   });
 });

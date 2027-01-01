@@ -1,10 +1,14 @@
 import "./style.css";
-import { type Choices, loadChoices, saveChoices } from "../practice/choices";
+import { type Choices, configFor, loadChoices, saveChoices } from "../practice/choices";
 import { PracticeMatch } from "../practice/practice-match";
+import { h } from "./dom";
 import { type Flow, nextFlow } from "./flow";
 import { createMatchScreen } from "./match-screen";
 import { createResultScreen } from "./result-screen";
 import { createStartScreen } from "./start-screen";
+import { loadText, NAME, saveText } from "./storage";
+import { pairingProblem } from "./two-phone-views";
+import { playOnTwoPhones } from "./two-phones";
 
 const app = document.querySelector<HTMLElement>("#app")!;
 const storage = (): Storage => window.localStorage;
@@ -15,6 +19,14 @@ function showStart(): void {
     saveChoices(storage, choices);
     flow = nextFlow(flow, "start");
     play(choices);
+  }, {
+    name: loadText(storage, NAME),
+    problem: pairingProblem(window),
+    onPlay(role, name, choices) {
+      saveChoices(storage, choices);
+      saveText(storage, NAME, name.trim());
+      playOnTwoPhones(app, { role, name, config: configFor(choices), storage, onExit: showStart });
+    },
   }));
 }
 
@@ -32,17 +44,20 @@ function play(choices: Choices): void {
 
 function showResult(match: PracticeMatch): void {
   window.scrollTo(0, 0);
-  app.replaceChildren(createResultScreen(
-    match,
-    () => {
-      flow = nextFlow(flow, "rematch");
-      play(match.choices);
-    },
-    () => {
-      flow = nextFlow(flow, "leave");
-      showStart();
-    },
-  ));
+  const rematch = (): void => {
+    flow = nextFlow(flow, "rematch");
+    play(match.choices);
+  };
+  const leave = (): void => {
+    flow = nextFlow(flow, "leave");
+    showStart();
+  };
+  app.replaceChildren(createResultScreen(match, h(
+    "div",
+    { className: "row" },
+    h("button", { type: "button", className: "primary", onclick: rematch }, "Rematch"),
+    h("button", { type: "button", onclick: leave }, "Change settings"),
+  )));
 }
 
 showStart();
