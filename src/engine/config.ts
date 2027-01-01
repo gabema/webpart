@@ -24,6 +24,8 @@ export interface Config {
   readonly otherCannons: number;
   readonly landPoints: number;
   readonly wallPoints: number;
+  /** Whether pieces can cover rubble. If not, it blocks them until it clears. */
+  readonly buildOnRubble: boolean;
   readonly shapes: readonly Shape[];
 }
 
@@ -47,6 +49,7 @@ export const defaultConfig: Config = {
   otherCannons: 1,
   landPoints: 1,
   wallPoints: 2,
+  buildOnRubble: true,
   shapes: [
     ["#"],
     ["##"],

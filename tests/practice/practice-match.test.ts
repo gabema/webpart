@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { createMatch, defaultConfig, findEnclosed, type MatchState } from "../../src/engine";
+import { createMatch, defaultConfig, findEnclosed, type MatchState, shapeAt } from "../../src/engine";
 import { randomInt } from "../../src/engine/random";
 import { nextFlow } from "../../src/app/flow";
 import { isSideways } from "../../src/display/layout";
@@ -9,7 +9,7 @@ import { aim, type Level, levels, Opponent } from "../../src/practice/opponent";
 import { PracticeMatch, YOU } from "../../src/practice/practice-match";
 import { HostSession } from "../../src/session/host";
 import { createMemoryTransport } from "../../src/session/transport";
-import { at, matchAt, ofType, player, REBUILD, setGround, withPlayer } from "../helpers";
+import { at, matchAt, ofType, player, REBUILD, rubbleBlocks, setGround, withPlayer } from "../helpers";
 import { Played } from "./play";
 
 const hasCastle = (state: MatchState, id: string) => {
@@ -109,9 +109,19 @@ describe("Opponent firing", () => {
 });
 
 describe("Opponent building", () => {
-  test("Wall with holes", () => {
+  test("Opponent patches a hole", () => {
+    let seed = 0;
+    while (defaultConfig.shapes[shapeAt(matchAt(REBUILD, 2, seed), 0)]!.join("/") !== "#") seed++;
+    const start = withPlayer(matchAt(REBUILD, 2, seed), "b", (p) => setGround(p, "rubble", [5, 2]));
+    const end = runOpponent(start, "normal", seed, (state) => player(state, "b").piece !== 0);
+    expect(player(end, "b").ground[at(5, 2)]).toBe("wall");
+    expect(hasCastle(end, "b")).toBe(true);
+  });
+
+  test.each(["on", "off"])("Wall with holes, Build on rubble %s", (option) => {
     for (let seed = 0; seed < 20; seed++) {
-      const start = withPlayer(matchAt(REBUILD, 2, seed), "b", (p) => setGround(p, "rubble", [5, 2], [8, 4], [3, 8]));
+      const holed = withPlayer(matchAt(REBUILD, 2, seed), "b", (p) => setGround(p, "rubble", [5, 2], [8, 4], [3, 8]));
+      const start = option === "on" ? holed : rubbleBlocks(holed);
       expect(hasCastle(start, "b")).toBe(false);
       const end = runOpponent(start, "hard", seed, (state) => state.phase !== "rebuild" || hasCastle(state, "b"));
       expect(end.phase, `seed ${seed}`).toBe("rebuild");

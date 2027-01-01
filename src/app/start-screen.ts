@@ -1,4 +1,4 @@
-import { type Choices, resetTimers, type Timer, timerLimits, timers } from "../practice/choices";
+import { type Choices, resetOptions, type Timer, timerLimits, timers } from "../practice/choices";
 import type { Level } from "../practice/opponent";
 import { h } from "./dom";
 
@@ -24,14 +24,22 @@ export function createStartScreen(saved: Choices, onStart: (choices: Choices) =>
     }, label);
 
   const outputs = new Map<Timer, HTMLOutputElement>();
-  const showTimers = (): void => {
+  const rubbleSwitch = h("input", {
+    type: "checkbox",
+    onchange: () => {
+      choices = { ...choices, buildOnRubble: rubbleSwitch.checked };
+    },
+  });
+  rubbleSwitch.setAttribute("role", "switch");
+  const showGameOptions = (): void => {
+    rubbleSwitch.checked = choices.buildOnRubble;
     for (const [timer, output] of outputs) output.value = `${choices[timer]} s`;
   };
   const timerRow = (timer: Timer): HTMLElement => {
     const { label, min, max, step } = timerLimits[timer];
     const change = (by: number) => () => {
       choices = { ...choices, [timer]: Math.min(Math.max(choices[timer] + by, min), max) };
-      showTimers();
+      showGameOptions();
     };
     const output = h("output");
     output.setAttribute("aria-label", `${label} time`);
@@ -70,22 +78,24 @@ export function createStartScreen(saved: Choices, onStart: (choices: Choices) =>
     h(
       "section",
       { className: "timers" },
-      h("h2", {}, "Playtest timers"),
+      h("h2", {}, "Game options"),
+      h("p", {}, "For practice and for matches you host."),
+      h("label", { className: "switch" }, h("span", {}, "Build on rubble"), rubbleSwitch),
       ...timers.map(timerRow),
       h(
         "button",
         {
           type: "button",
           onclick: () => {
-            choices = resetTimers(choices);
-            showTimers();
+            choices = resetOptions(choices);
+            showGameOptions();
           },
         },
         "Reset",
       ),
     ),
   );
-  showTimers();
+  showGameOptions();
   return screen;
 }
 

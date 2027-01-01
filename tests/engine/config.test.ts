@@ -22,6 +22,7 @@ test("defaults match the specs", () => {
     otherCannons: 1,
     landPoints: 1,
     wallPoints: 2,
+    buildOnRubble: true,
     shapes: "# ## ### ##/#. #### ###/#.. ###/..# ###/.#. .##/##. ##./.## ###/#../#.. #.#/### ###/.#./.#."
       .split(" ")
       .map((shape) => shape.split("/")),

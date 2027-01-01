@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { advance, defaultConfig, eliminate, type Move } from "../../src/engine";
 import {
-  accept, addRing, ARM, at, battle, BATTLE, CHECK, fire, matchAt, ofType, openGround, player, REBUILD, reject, setGround, withPlayer,
+  accept, addRing, ARM, at, battle, BATTLE, CHECK, fire, matchAt, ofType, openGround, player, REBUILD, reject, rubbleBlocks, setGround, withPlayer,
 } from "../helpers";
 
 const cannon = (col: number, row: number): Move => ({ type: "placeCannon", playerId: "a", col, row });
@@ -157,10 +157,9 @@ describe("Rubble lifetime", () => {
   test("Rubble during Rebuild", () => {
     const { piece } = player(state, "a");
     const place = { type: "placePiece", playerId: "a", piece: piece!, rotation: 0, col: 11, row: 15 } as const;
-    const open = withPlayer(state, "a", (p) => setGround(p, "open", [11, 15]));
-    const { events } = accept(open, place);
+    const { events } = accept(state, place);
     expect(ofType(events, "wallsBuilt")[0]!.tiles).toContainEqual({ col: 11, row: 15 });
-    reject(state, place, "blocked");
+    reject(rubbleBlocks(state), place, "blocked");
   });
 
   test("Rubble has cleared", () => {

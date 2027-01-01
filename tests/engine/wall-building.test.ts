@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { advance, defaultConfig, type MatchState, type Move, shapeAt, shapeTiles } from "../../src/engine";
-import { accept, ARM, at, CHECK, isEnclosed, matchAt, ofType, player, REBUILD, reject, setGround, withPlayer } from "../helpers";
+import { accept, ARM, at, CHECK, isEnclosed, matchAt, ofType, player, REBUILD, reject, rubbleBlocks, setGround, withPlayer } from "../helpers";
 
 const place = (state: MatchState, playerId: string, col: number, row: number, rotation = 0): Move => ({
   type: "placePiece",
@@ -110,10 +110,8 @@ describe("Piece placement", () => {
     reject(state, place(state, "a", 13, 0), "blocked"); // off the right edge
     reject(state, place(state, "a", 0, 17, 1), "blocked"); // off the bottom edge
     const changed = withPlayer(state, "a", (p) => {
-      setGround(p, "rubble", [11, 0]);
       p.cannons.push({ id: 9, col: 12, row: 14, placedInRound: 1, canFire: true });
     });
-    reject(changed, place(changed, "a", 10, 0), "blocked"); // rubble
     reject(changed, place(changed, "a", 10, 15), "blocked"); // cannon
   });
 
@@ -122,6 +120,27 @@ describe("Piece placement", () => {
     expect(isEnclosed(player(state, "a"), 4, 4)).toBe(true);
     accept(state, place(state, "a", 4, 4));
     accept(state, place(state, "a", 15, 19));
+  });
+
+  test("Hole is patched", () => {
+    const holed = withPlayer(startingWith(single), "a", (p) => setGround(p, "rubble", [5, 2]));
+    expect(isEnclosed(player(holed, "a"), 5, 5)).toBe(false);
+    const after = player(accept(holed, place(holed, "a", 5, 2)).state, "a");
+    expect(after.ground[at(5, 2)]).toBe("wall");
+    expect(isEnclosed(after, 5, 5)).toBe(true);
+  });
+
+  const onRubble = withPlayer(startingWith(four), "a", (p) => setGround(p, "rubble", [11, 0]));
+
+  test("Piece covers rubble and open land", () => {
+    const after = player(accept(onRubble, place(onRubble, "a", 10, 0)).state, "a");
+    expect([10, 11, 12, 13].map((col) => after.ground[at(col, 0)])).toEqual(["wall", "wall", "wall", "wall"]);
+  });
+
+  test("Rubble blocks a piece", () => {
+    const state = rubbleBlocks(onRubble);
+    reject(state, place(state, "a", 10, 0), "blocked");
+    accept(state, place(state, "a", 12, 0));
   });
 
   test("pieces turn clockwise and are never mirrored", () => {
@@ -162,6 +181,15 @@ describe("Pieces that do not fit", () => {
       for (let skipped = 1; skipped < after.piece!; skipped++) expect(shapeAt(start, skipped)).not.toBe(single);
       return;
     }
+  });
+
+  test("Only rubble is left", () => {
+    const start = only(startingWith(single), [0, 0]);
+    const state = withPlayer(start, "a", (p) => setGround(p, "rubble", [15, 19]));
+    const on = player(accept(state, place(state, "a", 0, 0)).state, "a");
+    expect(shapeAt(state, on.piece!)).toBe(single);
+    const off = rubbleBlocks(state);
+    expect(player(accept(off, place(off, "a", 0, 0)).state, "a").piece).toBeNull();
   });
 
   test("No free tile", () => {

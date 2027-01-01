@@ -130,6 +130,34 @@ p {
   gap: 10px;
 }
 
+.switch {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+}
+
+.switch input {
+  appearance: none;
+  width: 64px;
+  height: 36px;
+  margin: 0;
+  border: 2px solid var(--muted);
+  border-radius: 18px;
+  /* The knob sits left for off and right for on. */
+  background: radial-gradient(circle at 16px, var(--muted) 11px, transparent 12px);
+}
+
+.switch input:checked {
+  border-color: var(--accent);
+  background: radial-gradient(circle at calc(100% - 16px), var(--river-deep) 11px, transparent 12px) var(--accent);
+}
+
+.switch input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .timer {
   display: grid;
   grid-template-columns: 1fr 48px 64px 48px;

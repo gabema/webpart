@@ -115,7 +115,7 @@ const isMove = byType({
 const isConfig = object({
   claimMs: isNumber, armMs: isNumber, battleMs: isNumber, rebuildMs: isNumber, lateMs: isNumber, flightMs: isNumber,
   maxRounds: isWhole, cols: isWhole, rows: isWhole, wallDistance: isWhole, homeCannons: isWhole, otherCannons: isWhole,
-  landPoints: isNumber, wallPoints: isNumber,
+  landPoints: isNumber, wallPoints: isNumber, buildOnRubble: isBoolean,
   castles: listOf(object(place)),
   shapes: listOf(listOf(isText)),
 });

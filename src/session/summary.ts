@@ -109,8 +109,9 @@ export function describeRebuild(rebuild: RebuildResult): string {
   }
 }
 
-export function describeTimers({ armMs, battleMs, rebuildMs, flightMs }: Config): string {
-  return `Arm ${armMs / 1000} s, Battle ${battleMs / 1000} s, Rebuild ${rebuildMs / 1000} s, ball flight ${flightMs / 1000} s`;
+export function describeOptions({ armMs, battleMs, rebuildMs, flightMs, buildOnRubble }: Config): string {
+  const timers = `Arm ${armMs / 1000} s, Battle ${battleMs / 1000} s, Rebuild ${rebuildMs / 1000} s, ball flight ${flightMs / 1000} s`;
+  return `${timers}, build on rubble ${buildOnRubble ? "on" : "off"}`;
 }
 
 export function summaryText(
@@ -122,7 +123,7 @@ export function summaryText(
   const lines = [
     "Bastion playtest",
     setup,
-    describeTimers(config),
+    describeOptions(config),
   ];
   summary.forEach((players, index) => {
     lines.push("", `Round ${index + 1}`);

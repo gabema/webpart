@@ -1,5 +1,5 @@
 import type { Pairing } from "../pairing/pairing";
-import { describeTimers } from "../session/summary";
+import { describeOptions } from "../session/summary";
 import type { GuestRoom } from "../two-player/guest";
 import type { HostRoom } from "../two-player/host";
 
@@ -106,10 +106,10 @@ export function viewNext(room: RoomToShow, after: "lobby" | "match"): NextView {
   return { text: `Waiting for ${otherName} to start${after === "match" ? " a rematch" : ""}.`, canStart: false, pair: null };
 }
 
-export function viewLobby(room: RoomToShow): { players: readonly string[]; timers: string } {
+export function viewLobby(room: RoomToShow): { players: readonly string[]; options: string } {
   const you = `${room.name} (you)`;
   return {
     players: room.role === "host" ? [you, room.otherName] : [room.otherName, you],
-    timers: room.config ? describeTimers(room.config) : "",
+    options: room.config ? describeOptions(room.config) : "",
   };
 }

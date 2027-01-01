@@ -4,7 +4,7 @@ import { viewMatch } from "../../src/display/match-view";
 import {
   aimAt, blockedTiles, cannonAt, claimAt, dragTo, fireAt, type Hover, hoverNext, hoverTiles, opponentToShow, placeHover, rotate, type TouchResult,
 } from "../../src/touch/touch";
-import { accept, ARM, at, battle, BATTLE, CHECK, matchAt, player, REBUILD, setGround, withPlayer } from "../helpers";
+import { accept, ARM, at, battle, BATTLE, CHECK, matchAt, player, REBUILD, rubbleBlocks, setGround, withPlayer } from "../helpers";
 import { advance, createMatch } from "../../src/engine";
 
 const moveOf = (result: TouchResult): Move => {
@@ -163,8 +163,14 @@ describe("Showing whether a piece fits", () => {
     const { state, hover } = rebuildWith("####");
     const there = { ...hover, col: 10, row: 1 };
     expect(blockedTiles(state, player(state, "a"), there)).toEqual([]);
-    const rubble = withPlayer(state, "a", (p) => setGround(p, "rubble", [12, 1]));
+    const rubble = rubbleBlocks(withPlayer(state, "a", (p) => setGround(p, "rubble", [12, 1])));
     expect(blockedTiles(rubble, player(rubble, "a"), there)).toEqual([{ col: 12, row: 1 }]);
+  });
+
+  test("Over rubble that can be built on", () => {
+    const { state, hover } = rebuildWith("####");
+    const rubble = withPlayer(state, "a", (p) => setGround(p, "rubble", [12, 1]));
+    expect(blockedTiles(rubble, player(rubble, "a"), { ...hover, col: 10, row: 1 })).toEqual([]);
   });
 });
 

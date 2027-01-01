@@ -70,11 +70,12 @@ Play a few matches on Normal with 1 opponent, then with 3. The result screen sho
 
 | Question | Where to look |
 | --- | --- |
-| Is 25 s enough to rebuild around rubble? | The seconds left in the Rebuild column, and how often you go out |
+| With **Build on rubble** on, is a 25 s Rebuild too easy? | The seconds left in the Rebuild column, and how often you go out |
+| Is the game better with **Build on rubble** on or off? | The same numbers from matches played each way. The copied summary says which it was |
 | Is Battle too destructive? | Walls lost per round. The starting wall has 24 tiles |
 | Do three opponents gang up too much? | Compare walls lost with 1 and 3 opponents |
 | Do matches last long enough? | The round in which players go out |
 
-Change one timer at a time on the start screen. If Rebuild is still too hard at 35 s, the rubble rule may be the problem rather than the time. [ADR 0008](adr/0008-rubble-and-cannons.md) names the alternative.
+Change one thing at a time under **Game options** on the start screen. If Rebuild is too easy with **Build on rubble** on, try a shorter Rebuild before turning it off.
 
 Computer opponents never hesitate or misread the board, so treat their numbers as a rough guide.

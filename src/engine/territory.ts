@@ -68,7 +68,7 @@ export function isCannonEnclosed(config: Config, cannon: Cannon, enclosed: reado
 
 /** For each tile, whether something can be built there. */
 export function findFree(config: Config, player: Player): boolean[] {
-  const free = player.ground.map((tile) => tile === "open");
+  const free = player.ground.map((tile) => tile === "open" || (tile === "rubble" && config.buildOnRubble));
   for (const castle of config.castles) free[indexOf(config, castle)] = false;
   for (const cannon of player.cannons) {
     for (const tile of cannonTiles(cannon)) free[indexOf(config, tile)] = false;

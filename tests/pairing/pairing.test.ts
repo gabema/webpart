@@ -314,7 +314,7 @@ describe("Lobby", () => {
     const world = new World({ config: { rebuildMs: 40_000 } }).connect().run(200);
     expect(viewNext(world.host, "lobby").canStart).toBe(true);
     expect(viewNext(world.guest, "lobby")).toMatchObject({ canStart: false, text: "Waiting for Ann to start." });
-    expect(viewLobby(world.guest).timers).toContain("Rebuild 40 s");
+    expect(viewLobby(world.guest).options).toContain("Rebuild 40 s");
     world.host.start();
     world.run(100);
     for (const { state } of [world.h, world.g]) {

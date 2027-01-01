@@ -54,6 +54,11 @@ export function withPlayer(state: MatchState, id: string, change: (player: Playe
   return copy;
 }
 
+/** The same match with Build on rubble turned off. */
+export function rubbleBlocks(state: MatchState): MatchState {
+  return { ...state, config: { ...state.config, buildOnRubble: false } };
+}
+
 export const at = (col: number, row: number): number => row * defaultConfig.cols + col;
 
 export function setGround(target: Player, kind: Ground, ...tiles: [col: number, row: number][]): void {

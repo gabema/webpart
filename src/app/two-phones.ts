@@ -80,14 +80,14 @@ export function playOnTwoPhones(app: HTMLElement, { role, name, config, storage,
 
   function showLobby(): void {
     stopPairing();
-    const { players, timers } = viewLobby(room);
+    const { players, options } = viewLobby(room);
     const next = h("div", { className: "group" });
     show("lobby", h(
       "div",
       { className: "page" },
       h("h1", {}, "Connected"),
       h("ul", { className: "players" }, ...players.map((player) => h("li", {}, player))),
-      h("p", {}, timers),
+      h("p", {}, options),
       next,
     ));
     redraw = () => fillNext(next, "lobby");

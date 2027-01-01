@@ -1,9 +1,12 @@
 import { describe, expect, test } from "vitest";
 import { advance, applyMove, defaultConfig, type MatchState, shapeAt } from "../../src/engine";
-import { type Choices, configFor, defaultChoices, loadChoices, resetTimers, saveChoices } from "../../src/practice/choices";
+import { type Choices, configFor, defaultChoices, loadChoices, resetOptions, saveChoices } from "../../src/practice/choices";
 import { copyText, SummaryCollector, summaryText } from "../../src/session/summary";
 import { BATTLE, CHECK, matchAt, ofType, player, REBUILD, setGround, withPlayer } from "../helpers";
 import { World } from "../two-player/world";
+import { viewLobby } from "../../src/app/two-phone-views";
+import { PracticeMatch } from "../../src/practice/practice-match";
+import { readToGuest } from "../../src/two-player/messages";
 import { Played } from "./play";
 
 function fakeStorage(start?: string): () => Storage {
@@ -25,15 +28,71 @@ describe("Adjustable timers", () => {
   });
 
   test("Back to defaults", () => {
-    const changed: Choices = { opponents: 3, level: "hard", armSeconds: 6, battleSeconds: 7, rebuildSeconds: 50, flightSeconds: 3.5 };
-    expect(resetTimers(changed)).toEqual({
-      opponents: 3, level: "hard", armSeconds: 10, battleSeconds: 15, rebuildSeconds: 25, flightSeconds: 2,
+    const changed: Choices = { opponents: 3, level: "hard", armSeconds: 6, battleSeconds: 7, rebuildSeconds: 50, flightSeconds: 3.5, buildOnRubble: true };
+    expect(resetOptions(changed)).toEqual({
+      opponents: 3, level: "hard", armSeconds: 10, battleSeconds: 15, rebuildSeconds: 25, flightSeconds: 2, buildOnRubble: true,
     });
     expect(configFor(defaultChoices)).toEqual(defaultConfig);
   });
 });
 
+describe("Build on rubble option", () => {
+  test("First visit", () => {
+    const { buildOnRubble } = new Played(loadChoices(fakeStorage())).match.state.config;
+    expect(buildOnRubble).toBe(true);
+  });
+
+  test("Option is turned off", () => {
+    const { match } = new Played({ buildOnRubble: false });
+    expect(match.state.config.buildOnRubble).toBe(false);
+    const rematch = new PracticeMatch(match.choices, 2);
+    expect(rematch.state.config.buildOnRubble).toBe(false);
+  });
+
+  test("Reset turns it on", () => {
+    expect(resetOptions({ ...defaultChoices, buildOnRubble: false, rebuildSeconds: 50 })).toEqual(defaultChoices);
+  });
+});
+
+describe("Build on rubble on two phones", () => {
+  test("Players chose differently", () => {
+    // Only the host's choices are sent, so the guest's never reach the match.
+    const world = new World({ config: configFor({ ...defaultChoices, buildOnRubble: false }) }).connect().run(200);
+    for (const room of [world.host, world.guest]) expect(viewLobby(room).options).toContain("build on rubble off");
+    world.host.start();
+    world.run(100);
+    for (const { state } of [world.h, world.g]) expect(state.config.buildOnRubble).toBe(false);
+  });
+
+  test("a match without the setting is refused", () => {
+    const { state } = new World().play().h;
+    const start = (config: object) => readToGuest(JSON.stringify({ type: "start", state: { ...state, config } }));
+    const { buildOnRubble: _, ...older } = state.config;
+    expect(start(state.config)).not.toBeNull();
+    expect(start(older)).toBeNull();
+  });
+});
+
+describe("Build on rubble in the summary", () => {
+  test("Comparing matches", () => {
+    const textFor = (buildOnRubble: boolean) => summaryText([], new Map(), "", configFor({ ...defaultChoices, buildOnRubble }));
+    expect(textFor(false)).toContain("build on rubble off");
+    expect(textFor(true)).toContain("build on rubble on");
+  });
+});
+
 describe("Remembered choices", () => {
+  test("Option is remembered", () => {
+    const storage = fakeStorage();
+    saveChoices(storage, { ...defaultChoices, buildOnRubble: false });
+    expect(loadChoices(storage).buildOnRubble).toBe(false);
+  });
+
+  test("Choices saved before the option existed", () => {
+    const { buildOnRubble: _, ...older } = { ...defaultChoices, opponents: 3, battleSeconds: 10, rebuildSeconds: 60 };
+    expect(loadChoices(fakeStorage(JSON.stringify(older)))).toEqual({ ...older, buildOnRubble: true });
+  });
+
   test("Page is reopened", () => {
     const storage = fakeStorage();
     saveChoices(storage, { ...defaultChoices, rebuildSeconds: 35 });
@@ -47,6 +106,7 @@ describe("Remembered choices", () => {
       JSON.stringify({ ...defaultChoices, armSeconds: 7.5 }),
       JSON.stringify({ ...defaultChoices, opponents: 0 }),
       JSON.stringify({ ...defaultChoices, level: "expert" }),
+      JSON.stringify({ ...defaultChoices, buildOnRubble: "no" }),
     ];
     for (const saved of damaged) expect(loadChoices(fakeStorage(saved))).toEqual(defaultChoices);
     const blocked = () => {
