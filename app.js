@@ -2,6 +2,7 @@ import qrcode from './vendor/qrcode.js';
 import { pack, unpack, candidatesOf, describeAddress, parseCandidate } from './codec.js';
 
 const $ = (id) => document.getElementById(id);
+const PAGE = 'pairing-6'; // Keep equal to VERSION in sw.js.
 const PING_MS = 250;
 const PAUSE_MS = 3000; // ADR 0007: a match pauses after 3 s without a heartbeat.
 const STORE = 'bastion-pairing-runs';
@@ -114,6 +115,7 @@ function scan(onCode) {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   let lastError = '';
+  const seen = session.scan = { pictures: 0, codes: 0 };
   const tick = async () => {
     if (!scanning) return;
     if (video.readyState >= 2 && video.videoWidth) {
@@ -123,7 +125,9 @@ function scan(onCode) {
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
       const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
       const found = jsQR(image.data, image.width, image.height, { inversionAttempts: 'dontInvert' });
+      seen.pictures++;
       if (found?.data) {
+        seen.codes++;
         try { await onCode(found.data); scanning = false; return; }
         catch (error) { if (error.message !== lastError) { lastError = error.message; log(`ignored a QR code: ${error.message}`); status(`Wrong QR code: ${error.message}. Scan the one on the other phone's test page.`, 'bad'); } }
       }
@@ -136,7 +140,7 @@ function scan(onCode) {
 // ---------- connection ----------
 function newSession(role) {
   const run = {
-    id: `${Date.now()}`, when: new Date().toISOString(), role,
+    id: `${Date.now()}`, page: PAGE, when: new Date().toISOString(), role,
     device: $('device').value, network: $('network').value, purpose: $('purpose').value,
     cameraFirst: $('cameraFirst').checked, browser: navigator.userAgent,
     startedOnline: navigator.onLine, siteReachable: null, servedFromCache: !!navigator.serviceWorker?.controller,
@@ -191,7 +195,8 @@ function newSession(role) {
     if (session !== mine || run.times.connected != null) { clearInterval(mine.waitTimer); return; }
     if (run.times.codeShown == null) return;
     const step = mine.accepted ? (role === 'host' ? 'both codes swapped' : 'waiting for the host to scan') : 'answer not scanned yet';
-    log(`not connected, ${step}: ${pc.connectionState} / ${pc.iceConnectionState} / ${channel.readyState}`);
+    const looked = mine.scan ? `camera pictures checked ${mine.scan.pictures}, with a QR code ${mine.scan.codes}` : 'not scanning';
+    log(`not connected, ${step}: ${pc.connectionState} / ${pc.iceConnectionState} / ${channel.readyState}; ${looked}`);
   }, 5000);
   probe(run);
   return mine;
@@ -311,7 +316,7 @@ async function begin(role) {
   $('setup').hidden = true;
   $('pair').hidden = false;
   const s = newSession(role);
-  log(`${role} on ${s.run.device}, ${s.run.network}, ${s.run.purpose}`);
+  log(`${PAGE}, ${role} on ${s.run.device}, ${s.run.network}, ${s.run.purpose}`);
   render();
   navigator.wakeLock?.request('screen').then((l) => { wakeLock = l; }).catch(() => {});
   try {
