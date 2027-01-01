@@ -21,4 +21,15 @@ Build an installable web app with TypeScript, Vite and HTML Canvas. Phones on th
 - Players need a shared network, and some networks block phone-to-phone traffic.
 - Browsers can hide local addresses behind `.local` names, which must resolve on a hotspot.
 
+## Evidence so far
+
+From the pairing spike, 2026-12-31 ([results](../../spikes/pairing/RESULTS.md)):
+
+- An Android phone and a Mac connected directly over shared Wi-Fi, with no server. The Mac stood in for an iPhone, using Edge.
+- An earlier try with the same two devices failed, and the cause is not known.
+- Browsers gave a real local address once the camera was open, in most runs.
+- Not tested: any iPhone, either phone's hotspot, or two phones together.
+
+Work on the app can go ahead, because the transport is replaceable ([ADR 0005](0005-pure-rules-engine.md)).
+
 **Accept when** the spike connects an iPhone and an Android phone, with each as host, over Wi-Fi and over each phone's hotspot. If hotspots fail, revisit Bluetooth or a relay server.

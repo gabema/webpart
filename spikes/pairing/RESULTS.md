@@ -161,6 +161,16 @@ Two tabs of one browser on one Mac, in a Chromium browser pane and in Chrome. Th
 - From `pairing-7`, a phone with a local network address sends only that one. In simulated pictures 140 pixels wide, 99-character codes read 6 times in 6, and 184-character codes 1 in 6. From 200 pixels up, both always read. Two Chrome tabs still paired.
 - Not checked: Safari, a real camera, or two devices.
 
+## Testing paused, 2026-12-31
+
+Gabe stopped testing here so that app work can start, and decided to keep ADRs 0002 and 0003 as Proposed. Still to test, most important first:
+
+1. Any run with a real iPhone.
+2. Both phones' hotspots.
+3. Repeat pairings, to see whether the 20:21 failure comes back.
+4. Recovery after an app switch or screen lock.
+5. Loading and pairing offline on a phone.
+
 ## Interim recommendation, 2026-12-31
 
 No real iPhone is available, and only one pairing between two real devices has finished (Android with a Mac, shared Wi-Fi). Leave every ADR status as it is.

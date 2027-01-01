@@ -9,7 +9,7 @@ python3 -m http.server 8137 --bind 127.0.0.1 --directory spikes/pairing/public
 ```
 
 ```bash
-node --test spikes/pairing/test/*.mjs
+node --test spikes/pairing/test/codec.check.mjs
 ```
 
 On a computer, open `http://localhost:8137` in two tabs and swap codes under "No camera? Copy and paste codes". Phones need an HTTPS address for the camera and offline use.

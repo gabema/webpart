@@ -1,4 +1,5 @@
-// Run with: node --test spikes/pairing/test/
+// Run with: node --test spikes/pairing/test/codec.check.mjs
+// Not named .test, so the project's own test run skips it.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pack, unpack, candidatesOf, describeAddress } from '../public/codec.js';
