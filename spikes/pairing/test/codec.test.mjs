@@ -11,7 +11,7 @@ const sdp = (addresses) => [
 ].join('\r\n');
 
 test('addresses, ports, credentials and fingerprint survive', () => {
-  const input = ['192.168.1.5', '0f1e2d3c-4b5a-4678-9abc-def012345678.local', 'fd00::1:2', '2001:db8:0:0:1:0:0:1'];
+  const input = ['192.0.2.5', '0f1e2d3c-4b5a-4678-9abc-def012345678.local', 'fd00::1:2', '2001:db8:0:0:1:0:0:1'];
   const out = unpack(pack('offer', sdp(input), [1, 2, 3, 4]));
   assert.equal(out.type, 'offer');
   assert.deepEqual([...out.pairId], [1, 2, 3, 4]);
@@ -20,6 +20,11 @@ test('addresses, ports, credentials and fingerprint survive', () => {
   assert.deepEqual(candidatesOf(out.sdp).map((c) => c.port), [50000, 50001, 50002, 50003]);
   assert.match(out.sdp, /a=ice-ufrag:ab\+\/\r\n/);
   assert.ok(out.sdp.includes(fp));
+});
+test('only local network addresses are sent when there are any', () => {
+  const sent = (input) => unpack(pack('answer', sdp(input), [1, 2, 3, 4])).candidates.map((c) => c.address);
+  assert.deepEqual(sent(['192.0.0.4', '2001:db8::1', '192.168.0.7', '172.20.10.2', '10.1.2.3']), ['192.168.0.7', '172.20.10.2', '10.1.2.3']);
+  assert.deepEqual(sent(['192.0.0.4', '172.32.0.1']), ['192.0.0.4', '172.32.0.1']);
 });
 test('answers are marked active', () => assert.match(unpack(pack('answer', sdp(['10.0.0.1']), [0, 0, 0, 0])).sdp, /a=setup:active/));
 test('other QR codes and cut codes are refused', () => {

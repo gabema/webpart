@@ -65,12 +65,20 @@ function packAddress(address) {
   return [NAME, name.length, ...name];
 }
 
+// Each extra address makes the QR code denser and harder to scan. Nearby phones only need
+// the local network address, so send the others only when there is no such address.
+export function worthSending(candidates) {
+  const usable = candidates.filter((c) => c.protocol === 'udp' && c.type === 'host');
+  const local = usable.filter((c) => /^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(c.address) && !c.address.includes(':'));
+  return local.length ? local : usable;
+}
+
 export function pack(kind, sdp, pairId) {
   const fingerprint = field(sdp, 'fingerprint');
   if (!/^sha-256 /i.test(fingerprint)) throw new Error('fingerprint is not sha-256');
   const ufrag = enc.encode(field(sdp, 'ice-ufrag'));
   const pwd = enc.encode(field(sdp, 'ice-pwd'));
-  const candidates = candidatesOf(sdp).filter((c) => c.protocol === 'udp' && c.type === 'host');
+  const candidates = worthSending(candidatesOf(sdp));
   const bytes = [
     kind === 'offer' ? 0xb1 : 0xb2, ...pairId,
     ufrag.length, ...ufrag, pwd.length, ...pwd,

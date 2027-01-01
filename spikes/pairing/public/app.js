@@ -2,7 +2,7 @@ import qrcode from './vendor/qrcode.js';
 import { pack, unpack, candidatesOf, describeAddress, parseCandidate } from './codec.js';
 
 const $ = (id) => document.getElementById(id);
-const PAGE = 'pairing-6'; // Keep equal to VERSION in sw.js.
+const PAGE = 'pairing-7'; // Keep equal to VERSION in sw.js.
 const PING_MS = 250;
 const PAUSE_MS = 3000; // ADR 0007: a match pauses after 3 s without a heartbeat.
 const STORE = 'bastion-pairing-runs';
@@ -269,7 +269,7 @@ async function showCode(kind, s) {
   $('mine').value = text;
   s.run.qr = { chars: text.length, sdpChars: sdp.length, ...drawQr(text) };
   s.run.times.codeShown = Date.now() - s.start;
-  log(`${kind} code shown: ${text.length} characters, ${usable} usable addresses`);
+  log(`${kind} code shown: ${text.length} characters, ${usable} addresses sent`);
   if (!usable) status('This phone offered no local address, so pairing cannot work.', 'bad');
   render();
   return usable > 0;
@@ -327,7 +327,7 @@ async function begin(role) {
       await s.pc.setLocalDescription(await s.pc.createOffer());
       const ok = await showCode('offer', s);
       if (session !== s) return;
-      if (ok) status('1. Let the guest scan this. Then point this phone at their code.');
+      if (ok) status("1. Let the guest scan this. Then hold the guest's code in front of this device's camera (picture below).");
       if (ok && s.run.cameraFirst && !stream) status("No camera here, so this device cannot scan the guest's code. Pairing will not finish unless you allow the camera or paste their code below.", 'bad');
       if (stream) scan((text) => accept(text, 'answer'));
       else $('openCamera').hidden = false;

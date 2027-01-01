@@ -35,9 +35,10 @@ Edge 159 on the Android phone, all on shared Wi-Fi with the camera first.
 | 13:42:13 | Guest | The same |
 | 14:43:19 | Host | Showed a 184-character offer in 1.1 s. No answer scanned; the page was hidden after 31 s |
 | 14:44:32 | Guest | Scanned the offer in 0.6 s and showed a 184-character answer at 0.9 s. No connection logged |
+| 14:49:32 | Guest | Scanned the offer in 0.8 s and showed a 184-character answer at 1.0 s. Page hidden after 17 s. No connection logged |
 
 - The Android phone gave five usable addresses: one `192.168.0.x`, one public IPv4 and three global IPv6. That makes a version 10 QR code.
-- In the last run, the other device gave one `.local` name and no real address.
+- In the last two runs, the other device gave one `.local` name and no real address.
 - The last log ends after the answer was shown. It cannot show whether the host scanned it.
 - Gabe later said the host was an iPhone simulator, not a real iPhone. A simulator normally has no camera, which would explain both the `.local` name and the missing second scan. Its own log has not been received. Simulator runs do not count towards the tables above.
 
@@ -61,13 +62,15 @@ Chrome 159 on the Android phone, guest on shared Wi-Fi. The host was meant to be
 - The phone began checking that address straight away, got no usable reply, and reported `failed` 15 s later.
 - This does not show whether the host scanned the answer.
 
-### Mac log, 20:12 on 2026-12-31
+### Mac and Android logs, 20:12 on 2026-12-31
 
-Edge 159 on the Mac (not Safari), host on shared Wi-Fi, camera first. **Not connected** after 135 s. The Android phone's log for this run has not been received.
+The first run with both logs. Edge 159 on the Mac (not Safari) hosted, and Edge 159 on Android was the guest, on shared Wi-Fi, camera first. **Not connected** after 135 s.
 
 - The offer was shown after 3.4 s: 115 characters (QR version 7) with one address.
 - The camera opened at 1280×720, but no QR code of any kind was read from it. The second scan never happened, so the two devices never tried a route. **This run says nothing about the network.**
-- The log does not show whether the phone scanned the offer or showed an answer, or whether its code was held up to the Mac's camera.
+- The phone opened its camera in 0.8 s, scanned the offer at 1.9 s and showed its answer at 2.2 s. It kept the answer up for at least 78 s.
+- The answer was 184 characters (QR version 10) with five addresses.
+- The logs do not show whether the phone was held in front of the Mac's camera, or was there but could not be read.
 - Edge gave a hidden `.local` name although the camera was open. Chrome on the same Mac gave a real address. The reason is not known.
 - This is not the other half of the 15:04 run: the time differs, and that host gave a real address.
 - Logs from page version `pairing-6` also give the page version, the number of camera pictures checked and how many held a QR code.
@@ -112,6 +115,7 @@ Two tabs of one browser on one Mac, in a Chromium browser pane and in Chrome. Th
 - Chrome's simulated offline mode also blocks WebRTC, so it cannot test offline pairing. The stopped-server check above did.
 - **A late second scan still works.** With a simulated host that did not reply, a Chrome guest reported `failed` after 15 s, as the Android phone did. It connected within about 0.1 s of the host accepting the answer, at 25 s and at 35 s.
 - **Reading size matters.** In simulated 1280-pixel camera pictures, a 184-character code read reliably only from about 400 pixels wide when the page shrank the picture to 800, and from about 200 at full size. The page shrank it until version `pairing-5`.
+- From `pairing-7`, a phone with a local network address sends only that one. In simulated pictures 140 pixels wide, 99-character codes read 6 times in 6, and 184-character codes 1 in 6. From 200 pixels up, both always read. Two Chrome tabs still paired.
 - Not checked: Safari, a real camera, or two devices.
 
 ## Interim recommendation, 2026-12-31
@@ -132,7 +136,7 @@ These use Safari on the Mac in place of the iPhone. They are partial evidence an
 
 | Run | Test | Result |
 | --- | --- | --- |
-| M1 | Shared Wi-Fi, Mac hosts | Not connected at 15:04 (Mac's log missing) or at 20:12 (Edge; the Mac never read the answer). Repeat |
+| M1 | Shared Wi-Fi, Mac hosts | Not connected at 15:04 (Mac's log missing) or at 20:12 (Edge; the Mac never read the phone's code). Repeat |
 | M2 | Shared Wi-Fi, Android hosts | |
 | M3 | Android hotspot, Mac hosts | |
 | M4 | Android hotspot, Android hosts | |
