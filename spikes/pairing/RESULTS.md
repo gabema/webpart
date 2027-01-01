@@ -76,6 +76,18 @@ The first run with both logs. Edge 159 on the Mac (not Safari) hosted, and Edge 
 - This is not the other half of the 15:04 run: the time differs, and that host gave a real address.
 - Logs from page version `pairing-6` also give the page version, the number of camera pictures checked and how many held a QR code.
 
+### Mac log, 20:21 on 2026-12-31
+
+Edge 159 on the Mac hosted, on shared Wi-Fi, camera first. The Android log has not been received. **Both scans worked, but the devices did not connect.** This is the first failure that is not an incomplete run.
+
+- The Mac showed a 99-character offer after 0.3 s and read the phone's answer at 26.1 s. A real camera has now read a phone's code.
+- Each side gave one `192.168.0.x` address.
+- The Mac checked that route for 15 s, then reported `failed`. It was still failed at 115 s.
+- The Mac was running a page older than `pairing-6`. The connection code has not changed since, so that does not explain the failure.
+- Checks on the Mac: its firewall is off, no VPN is configured, and four of five other addresses on the Wi-Fi answered a ping. It is not known which, if any, is the phone.
+- **Main suspect, not confirmed:** the macOS Local Network permission. The system's settings file holds several records for Edge, some allowing access and some denying it. Other possible causes are the router keeping Wi-Fi devices apart, or a block on the phone.
+- If it is the macOS permission, this failure says nothing about Android. iPhones have a similar Local Network permission, so check whether it affects Safari there.
+
 ## B: offline
 
 | Question | iPhone | Android |
@@ -129,7 +141,7 @@ No real iPhone is available, and no pairing between two real devices has finishe
 | 0003, QR pairing | Stay Proposed | Android reads and shows codes quickly, but no two-scan pairing has been timed |
 | 0007, 60 s pause | Stay Accepted, 60 s unconfirmed | Re-pairing time and screen lock are not measured |
 
-Nothing so far counts against the design. The failed runs had a host that could not do the second scan.
+Most failed runs never had the second scan. The 20:21 run did, and still failed on shared Wi-Fi. Until its cause is known, it is an open warning about the design.
 
 ### Still possible without an iPhone
 
@@ -137,7 +149,7 @@ These use Safari on the Mac in place of the iPhone. They are partial evidence an
 
 | Run | Test | Result |
 | --- | --- | --- |
-| M1 | Shared Wi-Fi, Mac hosts | Not connected at 15:04 (Mac's log missing) or at 20:12 (Edge; the second scan was not done). Repeat |
+| M1 | Shared Wi-Fi, Mac hosts | Not connected at 15:04 (Mac's log missing) or at 20:12 (Edge; the second scan was not done). At 20:21 (Edge) both scans worked but no route did. Check Edge's Local Network permission, then repeat |
 | M2 | Shared Wi-Fi, Android hosts | |
 | M3 | Android hotspot, Mac hosts | |
 | M4 | Android hotspot, Android hosts | |
