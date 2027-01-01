@@ -70,7 +70,8 @@ The first run with both logs. Edge 159 on the Mac (not Safari) hosted, and Edge 
 - The camera opened at 1280×720, but no QR code of any kind was read from it. The second scan never happened, so the two devices never tried a route. **This run says nothing about the network.**
 - The phone opened its camera in 0.8 s, scanned the offer at 1.9 s and showed its answer at 2.2 s. It kept the answer up for at least 78 s.
 - The answer was 184 characters (QR version 10) with five addresses.
-- The logs do not show whether the phone was held in front of the Mac's camera, or was there but could not be read.
+- Gabe confirmed that only the first scan was done: the phone's code was not held in front of the Mac's camera. So this was not a camera or reading failure.
+- **Usability finding:** the need for a second scan back to the host was not clear from the page. The real feature must make it obvious. The wording was changed in `pairing-7` and `pairing-8`.
 - Edge gave a hidden `.local` name although the camera was open. Chrome on the same Mac gave a real address. The reason is not known.
 - This is not the other half of the 15:04 run: the time differs, and that host gave a real address.
 - Logs from page version `pairing-6` also give the page version, the number of camera pictures checked and how many held a QR code.
@@ -136,7 +137,7 @@ These use Safari on the Mac in place of the iPhone. They are partial evidence an
 
 | Run | Test | Result |
 | --- | --- | --- |
-| M1 | Shared Wi-Fi, Mac hosts | Not connected at 15:04 (Mac's log missing) or at 20:12 (Edge; the Mac never read the phone's code). Repeat |
+| M1 | Shared Wi-Fi, Mac hosts | Not connected at 15:04 (Mac's log missing) or at 20:12 (Edge; the second scan was not done). Repeat |
 | M2 | Shared Wi-Fi, Android hosts | |
 | M3 | Android hotspot, Mac hosts | |
 | M4 | Android hotspot, Android hosts | |

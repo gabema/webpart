@@ -2,7 +2,7 @@ import qrcode from './vendor/qrcode.js';
 import { pack, unpack, candidatesOf, describeAddress, parseCandidate } from './codec.js';
 
 const $ = (id) => document.getElementById(id);
-const PAGE = 'pairing-7'; // Keep equal to VERSION in sw.js.
+const PAGE = 'pairing-8'; // Keep equal to VERSION in sw.js.
 const PING_MS = 250;
 const PAUSE_MS = 3000; // ADR 0007: a match pauses after 3 s without a heartbeat.
 const STORE = 'bastion-pairing-runs';
@@ -157,7 +157,7 @@ function newSession(role) {
     log(`${what}: ${run.state}`);
     if (pc.connectionState === 'failed' && !run.times.connected) {
       // A guest gives up after about 15 s, but still connects when the host's late scan goes through.
-      if (role === 'guest') status('2. Keep showing this code to the host. It can still connect.');
+      if (role === 'guest') status("2. Not connected yet. Keep this screen in front of the host's camera. It can still connect.");
       else status('Both codes swapped, but the phones cannot reach each other. Copy the results, then start over.', 'bad');
     }
     render();
@@ -294,7 +294,7 @@ async function accept(text, kind) {
       await s.pc.setLocalDescription(await s.pc.createAnswer());
       const ok = await showCode('answer', s);
       $('video').hidden = true; // Keep the camera running: some browsers hide addresses without it.
-      if (ok) status('2. Show this code to the host.');
+      if (ok) status("2. Not connected yet: one more scan. Hold this screen in front of the host's camera.");
     } else {
       status('Both codes swapped. Connecting…');
       $('qr').hidden = true;
