@@ -1,6 +1,6 @@
 # Pairing results
 
-**No phone pairing is confirmed yet.** A1 and A3 to A6 were first reported as connected, but Gabe is not sure both phones showed **Connected**, and the one log received shows no connection. Those runs need repeating. Only numbers measured on real phones go in the phone tables. Steps are in [README.md](README.md).
+**One pairing between two real devices is confirmed:** an Android phone with Edge on a Mac, at 20:46 on 2026-12-31. No pairing with an iPhone has been tested. A1 and A3 to A6 were first reported as connected, but Gabe is not sure both phones showed **Connected**, and the one log received shows no connection. Those runs need repeating. Only numbers measured on real phones go in the phone tables. Steps are in [README.md](README.md).
 
 ## Phones
 
@@ -93,6 +93,23 @@ Edge 159 on the Mac hosted, and Edge 159 on Android was the guest (page `pairing
 - **The router and Wi-Fi: ruled out.** At 20:30 the phone opened a plain page served by a script on the Mac. WebRTC route checks from the phone's browser reached the script and its replies got back (`connected` in about 1 s), and the phone answered 4 of 4 pings. That page was served from the Mac's own address, not the live site.
 - **Still possible:** the phone's browser treating the live site differently from a local page, or Edge on the Mac not exchanging this traffic with the phone.
 
+### Mac log, 20:46 on 2026-12-31: connected
+
+Edge 159 on the Mac hosted (page `pairing-8`), on shared Wi-Fi, camera first. The Android phone was the other device; its log has not been received. **Connected** by scanning both codes, with no STUN, TURN or signaling server.
+
+| Measure | Result |
+| --- | --- |
+| Host's code | 99 characters (QR version 6) |
+| Host's first QR to answer scanned | 41.3 s |
+| Answer scanned to connected | 0.2 s |
+| Host's first QR to connected | 41.5 s |
+| Route | `192.168.0.x` to `192.168.0.x`, direct |
+| Round trip | median 34 ms, 95% under 386 ms, worst 542 ms (108 pings) |
+
+- The phone's route checks reached the Mac 8 s after the code was shown, so about 33 s of the 41.5 s was spent getting the phone's code in front of the Mac's camera.
+- After about 29 s connected, the Mac heard nothing for 3 s and logged a pause at 20:47:30, then `disconnected` at 20:47:33. The log ends there. What happened on the phone is not known.
+- **Why this run worked and 20:21 did not is not known.** In between, the Mac's page was reloaded to a newer version and Edge on the Mac opened the router's page. One success after one failure does not show that the problem is gone.
+
 ## B: offline
 
 | Question | iPhone | Android |
@@ -138,15 +155,15 @@ Two tabs of one browser on one Mac, in a Chromium browser pane and in Chrome. Th
 
 ## Interim recommendation, 2026-12-31
 
-No real iPhone is available, and no pairing between two real devices has finished. Leave every ADR status as it is.
+No real iPhone is available, and only one pairing between two real devices has finished (Android with a Mac, shared Wi-Fi). Leave every ADR status as it is.
 
 | ADR | Recommendation | Why |
 | --- | --- | --- |
 | 0002, WebRTC web app | Stay Proposed | It asks for an iPhone and an Android phone on Wi-Fi and both hotspots. None of that is measured |
-| 0003, QR pairing | Stay Proposed | Android reads and shows codes quickly, but no two-scan pairing has been timed |
-| 0007, 60 s pause | Stay Accepted, 60 s unconfirmed | Re-pairing time and screen lock are not measured |
+| 0003, QR pairing | Stay Proposed | One two-scan pairing worked, in 41.5 s, with a Mac as host. None with an iPhone |
+| 0007, 60 s pause | Stay Accepted, 60 s unconfirmed | The one timed pairing took 41.5 s. That fits, with little to spare. Re-pairing and screen lock are not measured |
 
-Most failed runs never had the second scan. The 20:21 run did, and still failed on shared Wi-Fi. Until its cause is known, it is an open warning about the design.
+Most failed runs never had the second scan. The 20:21 run did, and still failed on shared Wi-Fi, though the same devices connected at 20:46. Its cause is not known, so reliability is an open question.
 
 ### Still possible without an iPhone
 
@@ -154,7 +171,7 @@ These use Safari on the Mac in place of the iPhone. They are partial evidence an
 
 | Run | Test | Result |
 | --- | --- | --- |
-| M1 | Shared Wi-Fi, Mac hosts | Not connected at 15:04 (Mac's log missing) or at 20:12 (Edge; the second scan was not done). At 20:21 (Edge) both scans worked but no route did. The Wi-Fi itself works; find out which browser blocks the route, then repeat |
+| M1 | Shared Wi-Fi, Mac hosts | **Connected at 20:46** (Edge), 41.5 s from first QR. Earlier tries at 15:04, 20:12 and 20:21 did not connect; 20:21 is unexplained. Repeat to see if it is reliable |
 | M2 | Shared Wi-Fi, Android hosts | |
 | M3 | Android hotspot, Mac hosts | |
 | M4 | Android hotspot, Android hosts | |
