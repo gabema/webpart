@@ -76,14 +76,17 @@ The first run with both logs. Edge 159 on the Mac (not Safari) hosted, and Edge 
 - This is not the other half of the 15:04 run: the time differs, and that host gave a real address.
 - Logs from page version `pairing-6` also give the page version, the number of camera pictures checked and how many held a QR code.
 
-### Mac log, 20:21 on 2026-12-31
+### Mac and Android logs, 20:21 on 2026-12-31
 
-Edge 159 on the Mac hosted, on shared Wi-Fi, camera first. The Android log has not been received. **Both scans worked, but the devices did not connect.** This is the first failure that is not an incomplete run.
+Edge 159 on the Mac hosted, and Edge 159 on Android was the guest (page `pairing-7`), on shared Wi-Fi, camera first. **Both scans worked, but the devices did not connect.** This is the first failure that is not an incomplete run.
 
 - The Mac showed a 99-character offer after 0.3 s and read the phone's answer at 26.1 s. A real camera has now read a phone's code.
 - Each side gave one `192.168.0.x` address.
 - The Mac checked that route for 15 s, then reported `failed`. It was still failed at 115 s.
 - The Mac was running a page older than `pairing-6`. The connection code has not changed since, so that does not explain the failure.
+- The phone scanned the offer at 20:21:35.9 and showed a 99-character answer 0.2 s later, down from 184. It checked the route until 20:21:51, then reported `failed`, and was still failed 109 s later.
+- The Mac checked from 20:21:41 to 20:21:56, so both were trying for about 10 s, by their own clocks. Neither got a usable reply.
+- In the computer checks, a `failed` guest recovered as soon as the host's packets arrived. This phone never did, so probably nothing from the Mac reached it.
 - Checks on the Mac: its firewall is off, no VPN is configured, and four of five other addresses on the Wi-Fi answered a ping. It is not known which, if any, is the phone.
 - **Main suspect, not confirmed:** the macOS Local Network permission. The system's settings file holds several records for Edge, some allowing access and some denying it. Other possible causes are the router keeping Wi-Fi devices apart, or a block on the phone.
 - If it is the macOS permission, this failure says nothing about Android. iPhones have a similar Local Network permission, so check whether it affects Safari there.
